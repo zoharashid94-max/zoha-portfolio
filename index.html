@@ -6,119 +6,131 @@
   <title>Zoha Rashid | Technical Portfolio</title>
   <style>
     html { scroll-behavior: smooth; }
-    body { margin: 0; padding: 0; font-family: system-ui, sans-serif; background-color: #0b0f17 !important; color: #e2e8f0; }
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; background-color: #060814 !important; color: #e2e8f0; }
+    
+    /* SUBHAN AMBIENT TECH-GRID CANVAS ENGINE */
+    @keyframes subtleGrid { 0% { background-position: 0% 0%; } 100% { background-position: 40px 40px; } }
+    .cyber-mesh {
+      background-image: 
+        linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.07) 0%, transparent 45%) !important;
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+      animation: subtleGrid 10s linear infinite;
+    }
+
     .main-wrapper { max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
     @media (min-width: 768px) { .main-wrapper { grid-template-columns: 290px 1fr; } .sidebar-sticky { position: sticky; top: 3rem; } }
-    .sidebar { background: #111827; border: 1px solid #1f2937; padding: 2rem 1.5rem; border-radius: 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-    .profile-glow { width: 90px; height: 90px; background: linear-gradient(135deg, #059669, #3b82f6); border-radius: 50%; margin: 0 auto 1.25rem auto; display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 800; color: white; box-shadow: 0 0 25px rgba(5, 150, 105, 0.25); }
-    .nav-btn { display: block; width: 100%; padding: 0.65rem 1rem; margin: 0.5rem 0; background: #1f2937; border: 1px solid #374151; color: #9ca3af; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 600; text-align: left; transition: all 0.2s; box-sizing: border-box; }
-    .nav-btn:hover { background: #111827; color: #34d399; border-color: #059669; transform: translateX(3px); }
-    .content-box { background: #111827; border: 1px solid #1f2937; padding: 2.5rem; border-radius: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
-    .text-gradient { font-size: 3rem; font-weight: 800; background: linear-gradient(to right, #34d399, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 0.5rem 0; letter-spacing: -0.04em; }
-    .section-title { font-size: 1.35rem; font-weight: 700; color: #34d399; border-bottom: 1px solid #1f2937; padding-bottom: 0.6rem; margin: 3.5rem 0 1.5rem 0; scroll-margin-top: 3rem; }
-    .animated-card { background: #1f2937; border: 1px solid #374151; padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem; transition: all 0.3s ease; }
-    .animated-card:hover { transform: translateY(-4px); border-color: #059669; box-shadow: 0 12px 30px rgba(5, 150, 105, 0.15); }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .skill-ring { background: #1f2937; border: 1px solid #374151; border-radius: 16px; padding: 1.25rem 1rem; text-align: center; }
-    .skill-bar { height: 5px; background: #374151; border-radius: 3px; margin-top: 0.6rem; overflow: hidden; }
-    .skill-progress { height: 100%; background: linear-gradient(to right, #059669, #3b82f6); }
-    .tag-pill { font-size: 0.75rem; background-color: #111827; color: #a7f3d0; border: 1px solid #374151; padding: 0.3rem 0.75rem; border-radius: 20px; display: inline-block; margin-right: 0.5rem; margin-top: 0.5rem; }
-    .cv-btn { display: block; text-align: center; padding: 0.7rem; background: linear-gradient(135deg, #059669, #2563eb); color: white; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 700; margin-top: 1.5rem; transition: 0.3s; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.2); }
-    .cv-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(5, 150, 105, 0.35); }
-    .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 36px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #9ca3af; text-decoration: none; transition: 0.2s; font-size: 0.85rem; font-weight: bold; }
-    .social-btn:hover { background: #111827; color: #34d399; border-color: #059669; transform: scale(1.05); }
-    .cred-badge { font-size: 0.7rem; color: #34d399; background: rgba(52, 211, 153, 0.1); border: 1px solid #065f46; padding: 2px 6px; border-radius: 6px; font-weight: 600; text-transform: uppercase; }
+    
+    .sidebar { background: #0c0e21; border: 1px solid #1e234a; padding: 2rem 1.5rem; border-radius: 24px; text-align: center; box-shadow: 0 4px 25px rgba(0,0,0,0.4); }
+    .profile-avatar { width: 90px; height: 90px; background: linear-gradient(135deg, #7c3aed, #3b82f6); border-radius: 50%; margin: 0 auto 1.25rem auto; display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 800; color: white; box-shadow: 0 0 25px rgba(124, 58, 237, 0.3); }
+    
+    .nav-link-item { display: block; width: 100%; padding: 0.65rem 1rem; margin: 0.5rem 0; background: #121636; border: 1px solid #1e2554; color: #9ca3af; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 600; text-align: left; transition: all 0.2s ease; box-sizing: border-box; }
+    .nav-link-item:hover { background: #1b1f4d; color: #c084fc; border-color: #7c3aed; transform: translateX(3px); }
+    
+    .content-box { background: #0c0e21; border: 1px solid #1e234a; padding: 2.5rem; border-radius: 28px; box-shadow: 0 4px 25px rgba(0,0,0,0.3); }
+    .text-gradient { font-size: 2.85rem; font-weight: 800; background: linear-gradient(to right, #c084fc, #6366f1, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 0.5rem 0; letter-spacing: -0.04em; }
+    .section-title { font-size: 1.35rem; font-weight: 700; color: #c084fc; border-bottom: 1px solid #1e234a; padding-bottom: 0.6rem; margin: 3.5rem 0 1.5rem 0; scroll-margin-top: 3rem; }
+    
+    .animated-card { background: #121636; border: 1px solid #1e2554; padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animated-card:hover { transform: translateY(-4px); border-color: #7c3aed; box-shadow: 0 12px 30px rgba(124, 58, 237, 0.2); }
+    
+    .skills-flex { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .skill-tag { font-size: 0.8rem; background-color: #080914; color: #d8b4fe; border: 1px solid #2e1a47; padding: 0.35rem 0.8rem; border-radius: 10px; font-weight: 500; }
+    
+    .cv-btn { display: block; text-align: center; padding: 0.7rem; background: linear-gradient(135deg, #7c3aed, #2563eb); color: white; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 700; margin-top: 1.5rem; transition: 0.3s; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2); }
+    .cv-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(124, 58, 237, 0.4); }
+    
+    .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 36px; background: #121636; border: 1px solid #1e2554; border-radius: 8px; color: #9ca3af; text-decoration: none; transition: 0.2s; font-size: 0.85rem; font-weight: bold; }
+    .social-btn:hover { background: #1b1f4d; color: #c084fc; border-color: #7c3aed; }
+    .cred-badge { font-size: 0.7rem; color: #c084fc; background: rgba(192, 132, 252, 0.1); border: 1px solid #6b21a8; padding: 2px 6px; border-radius: 6px; font-weight: 600; text-transform: uppercase; }
   </style>
 </head>
-<body>
+<body class="cyber-mesh">
 
   <div class="main-wrapper">
     
-    <!-- LEFT NAVIGATION SIDEBAR -->
+    <!-- NAVIGATION PANEL -->
     <div class="sidebar-sticky">
       <aside class="sidebar">
-        <div class="profile-glow">ZR</div>
+        <div class="profile-avatar">ZR</div>
         <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: #f8fafc;">Zoha Rashid</h2>
-        <p style="font-size: 0.75rem; color: #34d399; margin: 0.35rem 0 1.5rem 0; font-weight: 600;">● ACTIVE PORTFOLIO</p>
+        <p style="font-size: 0.75rem; color: #a855f7; margin: 0.35rem 0 1.5rem 0; font-weight: 600;">● SYSTEM CONNECTED</p>
         
         <nav style="margin-bottom: 1.5rem;">
-          <a href="#home" class="nav-btn">👤 Intro Matrix</a>
-          <a href="#education" class="nav-btn">🎓 Education</a>
-          <a href="#experience" class="nav-btn">💼 Experience</a>
-          <a href="#projects" class="nav-btn">💻 Technical Projects</a>
-          <a href="#skills" class="nav-btn">🛠️ Skill Architecture</a>
-          <a href="#volunteer" class="nav-btn">🤝 Volunteer Impact</a>
-          <a href="#credentials" class="nav-btn">🌟 Global Certificates</a>
+          <a href="#home" class="nav-link-item">👤 Overview Matrix</a>
+          <a href="#education" class="nav-link-item">🎓 Education Data</a>
+          <a href="#experience" class="nav-link-item">💼 Work Experience</a>
+          <a href="#projects" class="nav-link-item">💻 Technical Projects</a>
+          <a href="#skills" class="nav-link-item">🛠️ Skill Stack</a>
+          <a href="#credentials" class="nav-link-item">🌟 Certifications</a>
         </nav>
         
-        <!-- INTEGRATED CONNECT MATRIX -->
-        <div style="display: flex; justify-content: center; gap: 0.5rem; border-top: 1px solid #1f2937; padding-top: 1rem;">
+        <div style="display: flex; justify-content: center; gap: 0.5rem; border-top: 1px solid #1e234a; padding-top: 1rem;">
           <a href="https://linkedin.com" target="_blank" class="social-btn">LN</a>
           <a href="https://github.com" target="_blank" class="social-btn">GH</a>
           <a href="mailto:zoharashid94@gmail.com" class="social-btn">✉️</a>
         </div>
         
-        <a href="#" class="cv-btn">📥 Download CV</a>
+        <!-- DIRECT CV TARGET DOWNLOAD TRIGGER -->
+        <a href="CV.pdf" download="Zoha_Rashid_CV.pdf" class="cv-btn">📥 Download CV</a>
       </aside>
     </div>
 
-    <!-- RIGHT CONTENT CONTROLLER -->
+    <!-- MAIN CORE MATRIX DISPLAY -->
     <main class="content-box">
       <header id="home" style="scroll-margin-top: 3rem;">
-        <p style="font-size: 0.875rem; color: #34d399; font-weight: 600; text-transform: uppercase; margin: 0 0 0.25rem 0;">System Initialization</p>
+        <p style="font-size: 0.875rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin: 0 0 0.25rem 0;">System Initialization</p>
         <h1 class="text-gradient">Zoha Rashid</h1>
-        <p style="font-size: 1.1rem; color: #9ca3af; font-weight: 500; line-height: 1.6; margin: 0 0 2rem 0;">
-          Computer Science Graduate specializing in Artificial Intelligence, Deep Learning architectures, and Computer Vision pipelines. Dedicated to bridging neural networks with functional software deployments.
+        <p style="font-size: 1.05rem; color: #9ca3af; font-weight: 500; line-height: 1.6; margin: 0 0 2rem 0;">
+          Computer Science graduate with an academic focus in Artificial Intelligence, Deep Learning, and Computer Vision. Experienced in engineering automated validation workflows and deploying functional backend software solutions.
         </p>
       </header>
 
-      <!-- EDUCATION -->
+      <!-- EDUCATION COMPONENT -->
       <section>
-        <h2 class="section-title" id="education">Education Architecture</h2>
-        <div class="animated-card" style="border-left: 3px solid #059669;">
+        <h2 class="section-title" id="education">Education History</h2>
+        <div class="animated-card" style="border-left: 3px solid #7c3aed;">
           <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
-            <h3 style="font-size: 1.1rem; font-weight: 600; color: #f8fafc; margin: 0;">BS in Computer Science (BSCS)</h3>
+            <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Bachelor of Science in Computer Science (BSCS)</h3>
             <span class="time-stamp">2022 – 2026</span>
           </div>
-          <p style="font-size: 0.9rem; color: #9ca3af; margin: 0.35rem 0 0.75rem 0;">Government Sadiq College Women University, Bahawalpur</p>
-          <span class="cred-badge">✨ Prime Minister's Laptop Scheme Merit Award Winner</span>
+          <p style="font-size: 0.9rem; color: #818cf8; margin: 0.25rem 0 0.5rem 0;">Govt. Sadiq College Women University, Bahawalpur</p>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;"><span class="cred-badge">CGPA: 3.55 / 4.00</span></div>
+          <p style="font-size: 0.85rem; color: #9ca3af; margin: 0;" class="italic">
+            Selected for the Prime Minister's Laptop Scheme — a competitive merit-based national award recognizing exceptional academic excellence across Pakistan.
+          </p>
+        </div>
+        <div class="animated-card" style="border-left: 3px solid #1e2554;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
+            <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Intermediate in Computer Science (ICS)</h3>
+            <span class="time-stamp">2020 – 2022</span>
+          </div>
+          <p style="font-size: 0.9rem; color: #9ca3af; margin: 0.25rem 0 0 0;">Moon Girls College, Bahawalpur</p>
         </div>
       </section>
 
-      <!-- EXPERIENCE -->
+      <!-- WORK EXPERIENCE -->
       <section>
         <h2 class="section-title" id="experience">Professional Experience</h2>
         <div class="animated-card">
           <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; align-items: center;">
             <h3 style="font-size: 1.1rem; font-weight: 700; color: #60a5fa; margin: 0;">Python Full-Stack Developer Intern</h3>
-            <span class="time-stamp">Sep 2026 – Oct 2026</span>
+            <span class="time-stamp">09/2026 – 10/2026</span>
           </div>
-          <p style="font-size: 0.9rem; color: #9ca3af; margin: 0 0 1rem 0;">Barakah TechLabs – Pakistan</p>
-          <ul style="font-size: 0.875rem; color: #9ca3af; padding-left: 1.25rem; line-height: 1.6; margin: 0;">
-            <li style="margin-bottom: 0.4rem;">Engineered a full-stack dashboard data application utilizing Flask and SQLite3 databases for optimized log management.</li>
-            <li style="margin-bottom: 0.4rem;">Deployed modular session control layers by configuring physical Flask-Login authorization checkpoints.</li>
-            <li>Built scalable backend REST API infrastructure nodes to safely marshal structured parameters into clean JSON streams.</li>
+          <p style="font-size: 0.9rem; color: #818cf8; margin: 0 0 1rem 0; font-weight: 600;">Barakah TechLabs – Pakistan</p>
+          <ul style="font-size: 0.875rem; color: #9ca3af; padding-left: 1.25rem; line-height: 1.6; margin: 0; list-style-type: square;">
+            <li style="margin-bottom: 0.4rem;">Built a complete full-stack web application from scratch using Python and the Flask framework.</li>
+            <li style="margin-bottom: 0.4rem;">Integrated an SQLite3 database to dynamically log, store, and display client form entries.</li>
+            <li style="margin-bottom: 0.4rem;">Implemented secure user authentication, signup sessions, and login access controls using Flask-Login.</li>
+            <li style="margin-bottom: 0.4rem;">Engineered public REST API endpoints that query underlying database tables to return clean JSON arrays.</li>
+            <li>Utilized modular Jinja2 template inheritance for UI architecture and managed repository version deploy pipelines via GitHub.</li>
           </ul>
         </div>
       </section>
 
-      <!-- PROJECTS -->
+      <!-- PROJECTS ENGINE -->
       <section>
-        <h2 class="section-title" id="projects">Technical Projects Matrix</h2>
-        <div class="animated-card">
-          <h3 style="font-size: 1.15rem; font-weight: 700; color: #f8fafc; margin: 0 0 0.5rem 0;">Brain Tumor Identification Framework</h3>
-          <p style="font-size: 0.875rem; color: #9ca3af; line-height: 1.6; margin: 0;">Developed an automated medical image diagnostics framework benchmarking deep neural networks. Configured data pipelines via CNN and ResNet models, integrating advanced Vision Transformers (ViT) featuring custom self-attention mechanisms to enforce accurate feature extraction maps.</p>
-          <div class="tag-container"><span class="tag-pill">Deep Learning</span><span class="tag-pill">Vision Transformers</span><span class="tag-pill">Computer Vision</span></div>
-        </div>
-        <div class="animated-card">
-          <h3 style="font-size: 1.15rem; font-weight: 700; color: #f8fafc; margin: 0 0 0.5rem 0;">MVC Android Calculator Application</h3>
-          <p style="font-size: 0.875rem; color: #9ca3af; line-height: 1.6; margin: 0;">Designed and deployed a responsive native mobile arithmetic application under a structured Model-View-Controller paradigm. Engineered backend computing operations natively using Java compilation frameworks.</p>
-          <div class="tag-container"><span class="tag-pill">Java Engine</span><span class="tag-pill">Android Studio</span><span class="tag-pill">MVC Layouts</span></div>
-        </div>
-      </section>
 
-      <!-- SKILLS -->
-      <section>
-        <h2 class="section-title" id="skills">Skill Metrics Architecture</h2>
-        <div class="skills-grid">
 
