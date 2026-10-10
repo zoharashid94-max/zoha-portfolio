@@ -1,129 +1,1935 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Zoha Rashid's Computer Science portfolio, academic projects, deep learning research, technical skills and certifications.">
+
+  <meta name="theme-color" content="#060814">
+
   <title>Zoha Rashid | Technical Research Portfolio</title>
+
   <style>
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif;
-      background-color: #060814 !important; color: #e2e8f0; overflow-x: hidden;
-    }
-    
-    /* SUBHAN DEEP ROYAL VIOLET COMPUTER NEURAL GRID CANVAS */
-    @keyframes gridTravel { 0% { background-position: 0% 0%; } 100% { background-position: 40px 40px; } }
-    .cyber-neural-canvas {
-      background-image: 
-        linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 45%) !important;
-      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
-      animation: gridTravel 12s linear infinite;
+    /* =========================================
+       1. GLOBAL SETTINGS
+    ========================================= */
+
+    :root {
+      --background: #060814;
+      --panel: #0c0e21;
+      --card: #121636;
+      --card-hover: #191e42;
+      --border: #252b50;
+      --purple: #c084fc;
+      --purple-bright: #a855f7;
+      --blue: #60a5fa;
+      --text: #f1f5f9;
+      --muted: #a5aec2;
+      --subtle: #737f99;
+      --green: #6ee7b7;
+      --radius: 20px;
     }
 
-    .main-wrapper { max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
-    @media (min-width: 768px) { .main-wrapper { grid-template-columns: 290px 1fr; } .sticky-bar { position: sticky; top: 3rem; } }
-    
-    .sidebar { background: #0c0e21; border: 1px solid #1e234a; padding: 2rem 1.5rem; border-radius: 24px; text-align: center; box-shadow: 0 4px 25px rgba(0,0,0,0.5); }
-    .avatar-glow { width: 90px; height: 90px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); border-radius: 50%; margin: 0 auto 1.25rem auto; display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 800; color: white; box-shadow: 0 0 25px rgba(139, 92, 246, 0.35); }
-    
-    .menu-item { display: block; width: 100%; padding: 0.65rem 1rem; margin: 0.5rem 0; background: #121636; border: 1px solid #1e2554; color: #9ca3af; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 600; text-align: left; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-sizing: border-box; }
-    .menu-item:hover { background: #1b1f4d; color: #c084fc; border-color: #8b5cf6; transform: translateX(5px); }
-    
-    .content-box { background: #0c0e21; border: 1px solid #1e234a; padding: 2.5rem; border-radius: 28px; box-shadow: 0 4px 25px rgba(0,0,0,0.4); }
-    .title-gradient { font-size: 2.85rem; font-weight: 800; background: linear-gradient(to right, #c084fc, #6366f1, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 0.5rem 0; letter-spacing: -0.04em; }
-    .section-title { font-size: 1.35rem; font-weight: 700; color: #c084fc; border-bottom: 1px solid #1e234a; padding-bottom: 0.6rem; margin: 3.5rem 0 1.5rem 0; scroll-margin-top: 3rem; }
-    
-    .animated-card { background: #121636; border: 1px solid #1e2554; padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-    .animated-card:hover { transform: translateY(-5px) scale(1.01); border-color: #8b5cf6; box-shadow: 0 15px 35px rgba(139, 92, 246, 0.25); }
-    
-    .skills-flex { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
-    .skill-tag { font-size: 0.8rem; background-color: #080914; color: #d8b4fe; border: 1px solid #2e1a47; padding: 0.35rem 0.8rem; border-radius: 10px; font-weight: 500; transition: all 0.2s; }
-    
-    .cv-action-btn { display: block; text-align: center; padding: 0.7rem; background: linear-gradient(135deg, #8b5cf6, #2563eb); color: white; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 700; margin-top: 1.5rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2); }
-    .cv-action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); }
-    
-    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 36px; background: #121636; border: 1px solid #1e2554; border-radius: 8px; color: #9ca3af; text-decoration: none; transition: all 0.2s; font-size: 0.85rem; font-weight: bold; }
-    .icon-btn:hover { background: #1b1f4d; color: #c084fc; border-color: #8b5cf6; transform: scale(1.05); }
-    .metric-badge { font-size: 0.75rem; color: #c084fc; background: rgba(192, 132, 252, 0.1); border: 1px solid #6b21a8; padding: 3px 8px; border-radius: 6px; font-weight: 600; text-transform: uppercase; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 28px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background-color: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      background: #8b5cf6;
+      color: white;
+    }
+
+    /* =========================================
+       2. ANIMATED BACKGROUND
+    ========================================= */
+
+    @keyframes gridTravel {
+      0% {
+        background-position: 0 0, 0 0, 0 0, 0 0;
+      }
+      100% {
+        background-position: 40px 40px, 40px 40px, 0 0, 0 0;
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.15);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(139, 92, 246, 0.32);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cyber-neural-canvas {
+      background-image:
+        linear-gradient(
+          rgba(139, 92, 246, 0.045) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(139, 92, 246, 0.045) 1px,
+          transparent 1px
+        ),
+        radial-gradient(
+          circle at 10% 10%,
+          rgba(99, 102, 241, 0.12),
+          transparent 42%
+        ),
+        radial-gradient(
+          circle at 90% 80%,
+          rgba(168, 85, 247, 0.10),
+          transparent 40%
+        );
+
+      background-size:
+        40px 40px,
+        40px 40px,
+        100% 100%,
+        100% 100%;
+
+      animation: gridTravel 14s linear infinite;
+    }
+
+    /* =========================================
+       3. MAIN LAYOUT
+    ========================================= */
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 38px 25px;
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .sticky-bar {
+      min-width: 0;
+    }
+
+    .sidebar,
+    .content-box {
+      background: rgba(12, 14, 33, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.22);
+    }
+
+    .sidebar {
+      padding: 25px 20px;
+      border-radius: 24px;
+      text-align: center;
+    }
+
+    .content-box {
+      min-width: 0;
+      padding: 38px;
+      border-radius: 28px;
+      animation: fadeUp 0.65s ease both;
+    }
+
+    /* =========================================
+       4. PROFILE SIDEBAR
+    ========================================= */
+
+    .avatar-glow {
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.32);
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    .sidebar-name {
+      margin: 0;
+      color: #f8fafc;
+      font-size: 22px;
+      font-weight: 750;
+      line-height: 1.35;
+    }
+
+    .sidebar-role {
+      margin: 7px 0 20px;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 21px;
+      padding: 5px 10px;
+      border: 1px solid #244c43;
+      border-radius: 30px;
+      background: #10251f;
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 0.7px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .menu {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-item {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: #121630;
+      color: var(--muted);
+      text-align: left;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s,
+        border-color 0.25s, transform 0.25s;
+    }
+
+    .menu-item:hover {
+      background: #1b1f4d;
+      color: var(--purple);
+      border-color: #6545a2;
+      transform: translateX(4px);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 38px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #151a35;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .icon-btn:hover {
+      color: var(--purple);
+      border-color: var(--purple-bright);
+      transform: translateY(-2px);
+    }
+
+    .cv-action-btn {
+      display: block;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #8b5cf6, #2563eb);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: 0.25s;
+      box-shadow: 0 5px 18px rgba(139, 92, 246, 0.2);
+    }
+
+    .cv-action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px rgba(139, 92, 246, 0.35);
+    }
+
+    .sidebar-note {
+      margin: 18px 0 0;
+      color: var(--subtle);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       5. HERO / INTRODUCTION
+    ========================================= */
+
+    .hero {
+      position: relative;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 9px;
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--purple);
+      border-radius: 3px;
+    }
+
+    .title-gradient {
+      margin: 0 0 13px;
+      font-size: clamp(34px, 5vw, 53px);
+      font-weight: 850;
+      letter-spacing: -2px;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      background: linear-gradient(100deg, #d8b4fe, #818cf8, #93c5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 19px;
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .hero-description {
+      max-width: 760px;
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.95;
+    }
+
+    .hero-tags,
+    .skills-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 19px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid #392951;
+      border-radius: 8px;
+      background: #15122a;
+      color: #d8b4fe;
+      font-size: 11px;
+      font-weight: 550;
+      transition: 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: #6d35b5;
+      border-color: #a855f7;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       6. QUICK FACTS
+    ========================================= */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      padding: 17px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #151a36, #101329);
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      color: var(--purple);
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       7. SECTION HEADINGS
+    ========================================= */
+
+    .section {
+      margin-top: 43px;
+      scroll-margin-top: 25px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 19px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+      color: var(--purple);
+      font-size: 21px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border: 1px solid #4d3770;
+      border-radius: 8px;
+      background: #21183a;
+      color: #d8b4fe;
+      font-size: 10px;
+    }
+
+    .section-intro {
+      margin: -6px 0 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* =========================================
+       8. CARDS
+    ========================================= */
+
+    .animated-card {
+      min-width: 0;
+      margin-bottom: 15px;
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: linear-gradient(145deg, #151a36, #101329);
+      transition: transform 0.3s, border-color 0.3s,
+        box-shadow 0.3s;
+      overflow-wrap: anywhere;
+    }
+
+    .animated-card:hover {
+      transform: translateY(-4px);
+      border-color: #7652b5;
+      box-shadow: 0 13px 30px rgba(87, 54, 145, 0.16);
+    }
+
+    .card-accent-purple {
+      border-left: 3px solid #a855f7;
+    }
+
+    .card-accent-blue {
+      border-left: 3px solid #60a5fa;
+    }
+
+    .card-accent-green {
+      border-left: 3px solid #34d399;
+    }
+
+    .card-heading-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      margin: 0;
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.6;
+    }
+
+    .card-date {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border: 1px solid #303957;
+      border-radius: 7px;
+      background: #0c1126;
+      color: var(--subtle);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .card-meta {
+      margin: 4px 0 12px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-description {
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .card-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .card-list li {
+      padding-left: 3px;
+      margin-bottom: 5px;
+    }
+
+    .metric-badge {
+      display: inline-block;
+      margin: 3px 4px 3px 0;
+      padding: 4px 8px;
+      border: 1px solid #5b3b83;
+      border-radius: 7px;
+      background: rgba(168, 85, 247, 0.10);
+      color: #d8b4fe;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .note {
+      padding: 12px 14px;
+      border-left: 3px solid #60a5fa;
+      border-radius: 0 9px 9px 0;
+      background: #101b32;
+      color: #a9c8ef;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       9. PROJECTS
+    ========================================= */
+
+    .project-card {
+      position: relative;
+      padding: 24px;
+    }
+
+    .project-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 9px;
+      border: 1px solid #514071;
+      border-radius: 7px;
+      background: #21183a;
+      color: #d8b4fe;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      margin: 0;
+      color: #f8fafc;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .project-subtitle {
+      margin: 5px 0 13px;
+      color: var(--blue);
+      font-size: 12px;
+    }
+
+    .project-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .project-metric {
+      padding: 14px;
+      border: 1px solid #303657;
+      border-radius: 12px;
+      background: #0d1125;
+    }
+
+    .project-metric strong {
+      display: block;
+      color: var(--purple);
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    .project-metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 1px solid #5b4391;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #6536a8, #314f9b);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .project-link:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+
+    .project-link.secondary {
+      background: #151a35;
+      border-color: var(--border);
+      color: #c4b5fd;
+    }
+
+    /* =========================================
+       10. EDUCATION TIMELINE
+    ========================================= */
+
+    .education-card {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .education-card::before {
+      position: absolute;
+      content: "";
+      top: 25px;
+      bottom: 25px;
+      left: 0;
+      width: 3px;
+      border-radius: 4px;
+      background: linear-gradient(#a855f7, #3b82f6);
+    }
+
+    /* =========================================
+       11. SKILLS
+    ========================================= */
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .skill-category {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #11152c;
+    }
+
+    .skill-category h3 {
+      margin: 0 0 11px;
+      color: var(--blue);
+      font-size: 13px;
+    }
+
+    .skill-category .skills-flex {
+      margin-top: 0;
+    }
+
+    /* =========================================
+       12. CERTIFICATES
+    ========================================= */
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .certificate-card {
+      margin: 0;
+      padding: 18px;
+    }
+
+    .certificate-card .card-title {
+      font-size: 14px;
+    }
+
+    .certificate-provider {
+      margin: 6px 0 9px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .certificate-card .card-description {
+      margin-bottom: 0;
+      font-size: 12px;
+    }
+
+    /* =========================================
+       13. CONTACT
+    ========================================= */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: block;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #11152c;
+      text-decoration: none;
+      transition: 0.25s;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item:hover {
+      border-color: var(--purple);
+      background: #191b3b;
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--subtle);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-value {
+      color: #c4b5fd;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    /* =========================================
+       14. FOOTER
+    ========================================= */
+
+    .footer {
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--subtle);
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+    }
+
+    /* =========================================
+       15. RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (min-width: 900px) {
+      .sticky-bar {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    @media (max-width: 899px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+        padding: 22px 16px;
+      }
+
+      .sticky-bar {
+        position: static;
+      }
+
+      .sidebar {
+        padding: 22px;
+      }
+
+      .menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content-box {
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .main-wrapper {
+        padding: 12px;
+        gap: 15px;
+      }
+
+      .content-box {
+        padding: 19px;
+        border-radius: 19px;
+      }
+
+      .sidebar {
+        padding: 20px 15px;
+        border-radius: 19px;
+      }
+
+      .title-gradient {
+        font-size: 36px;
+        letter-spacing: -1.4px;
+      }
+
+      .section {
+        margin-top: 33px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .animated-card {
+        padding: 16px;
+      }
+
+      .project-card {
+        padding: 17px;
+      }
+
+      .skills-layout,
+      .certificate-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        gap: 7px;
+      }
+
+      .stat-card {
+        padding: 12px 5px;
+      }
+
+      .stat-number {
+        font-size: 19px;
+      }
+
+      .stat-label {
+        font-size: 9px;
+      }
+
+      .project-metrics {
+        gap: 8px;
+      }
+
+      .project-metric {
+        padding: 10px;
+      }
+
+      .project-metric strong {
+        font-size: 18px;
+      }
+
+      .card-heading-row {
+        display: block;
+      }
+
+      .card-date {
+        display: inline-block;
+        margin-top: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body class="cyber-neural-canvas">
 
   <div class="main-wrapper">
-    
-    <!-- LEFT SIDEBAR CONTROL PANEL -->
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
     <div class="sticky-bar">
       <aside class="sidebar">
-        <div class="avatar-glow">ZR</div>
-        <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: #f8fafc;">Zoha Rashid</h2>
-        <p style="font-size: 0.75rem; color: #a855f7; margin: 0.35rem 0 1.5rem 0; font-weight: 600;">● SYSTEM RUNNING</p>
-        
-        <nav style="margin-bottom: 1.5rem;">
-          <a href="#home" class="menu-item">👤 Overview Matrix</a>
-          <a href="#experience" class="menu-item">💼 Work Experience</a>
-          <a href="#education" class="menu-item">🎓 Education Grid</a>
-          <a href="#projects" class="menu-item">💻 Technical Projects</a>
-          <a href="#skills" class="menu-item">🛠️ Skill Architecture</a>
-          <a href="#credentials" class="menu-item">🌟 Certifications</a>
-          <a href="#honors" class="menu-item">🏅 Honours & Awards</a>
-          <a href="#activities" class="menu-item">🎯 Activities & Co-Curricular</a>
-        </nav>
-        
-        <div style="display: flex; justify-content: center; gap: 0.5rem; border-top: 1px solid #1e234a; padding-top: 1rem;">
-          <a href="https://linkedin.com" target="_blank" class="icon-btn">LN</a>
-          <a href="https://github.com" target="_blank" class="icon-btn">GH</a>
-          <a href="mailto:zoharashid94@gmail.com" class="icon-btn">✉️</a>
+
+        <div class="avatar-glow" aria-label="Zoha Rashid initials">
+          ZR
         </div>
-        
-        <a href="CV.pdf" download="Zoha_Rashid_CV.pdf" class="cv-action-btn">📥 Download CV</a>
+
+        <h2 class="sidebar-name">Zoha Rashid</h2>
+
+        <p class="sidebar-role">
+          Computer Science | AI & Deep Learning
+        </p>
+
+        <div class="status-line">
+          <span class="status-dot"></span>
+          ACADEMIC PORTFOLIO
+        </div>
+
+        <nav class="menu" aria-label="Portfolio navigation">
+          <a href="#home" class="menu-item">👤 Overview</a>
+          <a href="#about" class="menu-item">✦ About Me</a>
+          <a href="#experience" class="menu-item">💼 Experience</a>
+          <a href="#education" class="menu-item">🎓 Education</a>
+          <a href="#projects" class="menu-item">💻 Technical Projects</a>
+          <a href="#research" class="menu-item">🔬 Research Interests</a>
+          <a href="#skills" class="menu-item">🛠️ Technical Skills</a>
+          <a href="#credentials" class="menu-item">📜 Certifications</a>
+          <a href="#honors" class="menu-item">🏅 Honours & Awards</a>
+          <a href="#activities" class="menu-item">🌍 Activities</a>
+          <a href="#contact" class="menu-item">✉️ Contact</a>
+        </nav>
+
+        <div class="social-links">
+          <a
+            href="https://www.linkedin.com/in/zoharashid318082328/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="LinkedIn profile">
+            LinkedIn
+          </a>
+
+          <!-- Replace with your actual GitHub profile URL -->
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="GitHub profile">
+            GitHub
+          </a>
+
+          <a
+            href="mailto:zoharashid94@gmail.com"
+            class="icon-btn"
+            aria-label="Send email">
+            Email
+          </a>
+        </div>
+
+        <!-- Put CV.pdf in the same folder as this HTML file -->
+        <a
+          href="CV.pdf"
+          download="Zoha_Rashid_CV.pdf"
+          class="cv-action-btn">
+          ↓ Download My CV
+        </a>
+
+        <p class="sidebar-note">
+          Computer Science graduate interested in AI,
+          deep learning, and research-driven innovation.
+        </p>
+
       </aside>
     </div>
 
-    <!-- RIGHT MAIN MATRIX DISPLAY -->
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
     <main class="content-box">
-      <header id="home" style="scroll-margin-top: 3rem;">
-        <p style="font-size: 0.875rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin: 0 0 0.25rem 0;">Research Profile Initialization</p>
+
+      <!-- HERO / OVERVIEW -->
+
+      <header class="hero" id="home">
+
+        <span class="eyebrow">Academic & Technical Portfolio</span>
+
         <h1 class="title-gradient">Zoha Rashid</h1>
-        <p style="font-size: 1.05rem; color: #9ca3af; font-weight: 500; line-height: 1.7; margin: 0 0 2rem 0;">
-          Computer Science graduate with a **CGPA of 3.55/4.00** and an academic focus in Artificial Intelligence, Deep Learning, and Computer Vision. Successfully completed a final-year project on brain tumor classification from MRI images using deep learning models, with Vision Transformer achieving 99.61% reported validation accuracy. Seeking Master's-level study to strengthen research and technical skills in AI and Machine Learning.
+
+        <p class="hero-subtitle">
+          Computer Science Graduate | AI & Deep Learning
         </p>
+
+        <p class="hero-description">
+          I am a Computer Science graduate from Government Sadiq
+          College Women University, Bahawalpur, Pakistan, with a
+          CGPA of 3.55/4.00. My academic background has developed
+          my interest in Artificial Intelligence, Machine Learning,
+          Deep Learning, and Computer Vision.
+        </p>
+
+        <p class="hero-description">
+          My final-year project focused on brain tumor identification
+          from MRI images using deep learning architectures. Through
+          this project, I explored multiple models and image-processing
+          techniques, with Vision Transformer achieving the best
+          reported accuracy in our project evaluation.
+        </p>
+
+        <p class="hero-description">
+          I aim to strengthen my technical and research capabilities
+          through postgraduate study, particularly in AI applications
+          that can contribute to healthcare and medical image analysis.
+        </p>
+
+        <div class="hero-tags">
+          <span class="skill-tag">Artificial Intelligence</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">AI in Healthcare</span>
+        </div>
+
       </header>
 
-      <!-- WORK EXPERIENCE -->
-      <section id="experience" style="scroll-margin-top: 3rem;">
-        <h2 class="section-title">Work Experience</h2>
-        <div class="animated-card">
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; align-items: center;">
-            <h3 style="font-size: 1.1rem; font-weight: 700; color: #60a5fa; margin: 0;">Python Full-Stack Developer Intern</h3>
-            <span class="time-stamp">09/2026 – 10/2026</span>
-          </div>
-          <p style="font-size: 0.9rem; color: #818cf8; margin: 0 0 1rem 0; font-weight: 600;">Barakah TechLabs – Pakistan</p>
-          <ul style="font-size: 0.875rem; color: #9ca3af; padding-left: 1.25rem; line-height: 1.6; margin: 0; list-style-type: square;">
-            <li style="margin-bottom: 0.4rem;">Built a complete full-stack web application from scratch using Python and the Flask framework.</li>
-            <li style="margin-bottom: 0.4rem;">Integrated an SQLite3 database to dynamically log, store, and display client form entries.</li>
-            <li style="margin-bottom: 0.4rem;">Implemented secure user authentication, signup sessions, and login access controls using Flask-Login.</li>
-            <li style="margin-bottom: 0.4rem;">Engineered public REST API endpoints that query underlying database tables to return clean JSON arrays.</li>
-            <li>Utilized modular Jinja2 template inheritance for UI architecture and managed code deployment via GitHub.</li>
-          </ul>
+      <!-- QUICK FACTS -->
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-number">3.55</span>
+          <span class="stat-label">CGPA out of 4.00</span>
         </div>
+
+        <div class="stat-card">
+          <span class="stat-number">2</span>
+          <span class="stat-label">Academic Projects</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">AI/ML</span>
+          <span class="stat-label">Research Focus</span>
+        </div>
+
+      </div>
+
+      <!-- ABOUT ME -->
+
+      <section class="section" id="about">
+
+        <h2 class="section-title">
+          <span class="section-number">01</span>
+          About Me
+        </h2>
+
+        <div class="animated-card">
+
+          <h3 class="card-title">
+            Academic Background & Future Goals
+          </h3>
+
+          <p class="card-description">
+            My undergraduate studies in Computer Science provided
+            the foundation for exploring programming, software
+            development, and artificial intelligence. I became
+            particularly interested in deep learning through my
+            final-year research project involving MRI image
+            classification.
+          </p>
+
+          <p class="card-description">
+            I want to continue developing my knowledge of advanced
+            machine learning methods, computer vision, and
+            responsible AI applications. For postgraduate study,
+            I am particularly interested in research that connects
+            computer science with real-world healthcare challenges.
+          </p>
+
+          <div class="skills-flex">
+            <span class="metric-badge">Research-Oriented Learning</span>
+            <span class="metric-badge">Problem Solving</span>
+            <span class="metric-badge">Continuous Learning</span>
+            <span class="metric-badge">Technical Development</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- EXPERIENCE -->
+
+      <section class="section" id="experience">
+
+        <h2 class="section-title">
+          <span class="section-number">02</span>
+          Work Experience
+        </h2>
+
+        <p class="section-intro">
+          Include verified professional and internship experience here.
+        </p>
+
+        <div class="animated-card card-accent-blue">
+
+          <div class="card-heading-row">
+            <h3 class="card-title">
+              Python Full-Stack Developer Intern
+            </h3>
+
+            <span class="card-date">
+              Sep–Oct 2026
+            </span>
+          </div>
+
+          <p class="card-meta">
+            Barakah TechLabs | Pakistan
+          </p>
+
+          <p class="card-description">
+            Internship entry supplied in the original portfolio draft.
+            Keep this entry only if the internship and listed work
+            accurately reflect your actual experience.
+          </p>
+
+          <ul class="card-list">
+            <li>
+              Developed web application features using Python
+              and the Flask framework.
+            </li>
+
+            <li>
+              Worked with SQLite databases to store and retrieve
+              submitted form data.
+            </li>
+
+            <li>
+              Worked on login and signup functionality using
+              Flask-Login.
+            </li>
+
+            <li>
+              Worked with Jinja2 templates for reusable
+              web application layouts.
+            </li>
+
+            <li>
+              Worked with REST API endpoints, JSON responses,
+              and GitHub-based code management.
+            </li>
+          </ul>
+
+          <div class="skills-flex">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">SQLite</span>
+            <span class="skill-tag">Jinja2</span>
+            <span class="skill-tag">GitHub</span>
+          </div>
+
+        </div>
+
       </section>
 
       <!-- EDUCATION -->
-      <section id="education" style="scroll-margin-top: 3rem;">
-        <h2 class="section-title">Education Grid</h2>
-        <div class="animated-card" style="border-left: 3px solid #8b5cf6;">
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Bachelor of Science in Computer Science (BSCS)</h3>
-            <span class="time-stamp">2022 – 2026</span>
+
+      <section class="section" id="education">
+
+        <h2 class="section-title">
+          <span class="section-number">03</span>
+          Education
+        </h2>
+
+        <div class="animated-card education-card card-accent-purple">
+
+          <div class="card-heading-row">
+            <h3 class="card-title">
+              Bachelor of Science in Computer Science
+            </h3>
+
+            <span class="card-date">2022–2026</span>
           </div>
-          <p style="font-size: 0.9rem; color: #818cf8; margin: 0.25rem 0 0.5rem 0;">Govt. Sadiq College Women University, Bahawalpur</p>
-          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;"><span class="metric-badge">CGPA: 3.55 / 4.00</span></div>
+
+          <p class="card-meta">
+            Government Sadiq College Women University,
+            Bahawalpur, Pakistan
+          </p>
+
+          <p class="card-description">
+            Undergraduate degree in Computer Science, including
+            academic project work in deep learning and Android
+            application development.
+          </p>
+
+          <span class="metric-badge">CGPA: 3.55 / 4.00</span>
+          <span class="metric-badge">BSCS</span>
+
         </div>
-        <div class="animated-card" style="border-left: 2px solid #1e2554;">
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Intermediate in Computer Science (ICS)</h3>
-            <span class="time-stamp">2020 – 2022</span>
+
+        <div class="animated-card education-card">
+
+          <div class="card-heading-row">
+            <h3 class="card-title">
+              Intermediate in Computer Science (ICS)
+            </h3>
+
+            <span class="card-date">2020–2022</span>
           </div>
+
+          <p class="card-meta">
+            Moon Girls College, Bahawalpur, Pakistan
+          </p>
+
+          <p class="card-description">
+            Intermediate education with a focus on Computer Science.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- PROJECTS -->
+
+      <section class="section" id="projects">
+
+        <h2 class="section-title">
+          <span class="section-number">04</span>
+          Technical Projects
+        </h2>
+
+        <p class="section-intro">
+          Academic projects demonstrating practical programming,
+          machine learning, and software development.
+        </p>
+
+        <!-- PROJECT 1 -->
+
+        <article class="animated-card project-card card-accent-purple">
+
+          <span class="project-label">
+            Final Year Research Project
+          </span>
+
+          <div class="card-heading-row">
+
+            <h3 class="project-title">
+              Brain Tumor Identification Based on MRI Images
+              Using Deep Learning
+            </h3>
+
+            <span class="card-date">2025–2026</span>
+
+          </div>
+
+          <p class="project-subtitle">
+            Medical Image Analysis | Deep Learning | Computer Vision
+          </p>
+
+          <p class="card-description">
+            This project investigates deep learning methods for
+            classifying brain MRI images into High-Grade Tumor and
+            Low-Grade Tumor categories. The work involved image
+            preprocessing, dataset preparation, model training,
+            and performance evaluation.
+          </p>
+
+          <div class="project-metrics">
+
+            <div class="project-metric">
+              <strong>6,674</strong>
+              <span>MRI images in the dataset</span>
+            </div>
+
+            <div class="project-metric">
+              <strong>99.61%</strong>
+              <span>Best reported project accuracy</span>
+            </div>
+
+          </div>
+
+          <h4 class="card-title">Project Objectives</h4>
+
+          <ul class="card-list">
+            <li>
+              Explore deep learning approaches for brain MRI
+              image classification.
+            </li>
+
+            <li>
+              Prepare and preprocess MRI images for model development.
+            </li>
+
+            <li>
+              Train and compare multiple neural network architectures.
+            </li>
+
+            <li>
+              Evaluate model performance using classification
+              metrics and visual evaluation results.
+            </li>
+
+            <li>
+              Investigate the potential application of computer
+              vision in medical image analysis.
+            </li>
+          </ul>
+
+          <h4 class="card-title" style="margin-top:20px;">
+            Dataset Information
+          </h4>
+
+          <p class="card-description">
+            The dataset contains 3,453 High-Grade Tumor images and
+            3,221 Low-Grade Tumor images, for a total of 6,674 images.
+          </p>
+
+          <h4 class="card-title" style="margin-top:20px;">
+            Models Explored
+          </h4>
+
+          <div class="skills-flex">
+            <span class="skill-tag">CNN</span>
+            <span class="skill-tag">ResNet-50</span>
+            <span class="skill-tag">MobileNet</span>
+            <span class="skill-tag">Swin Transformer</span>
+            <span class="skill-tag">Vision Transformer (ViT)</span>
+          </div>
+
+          <h4 class="card-title" style="margin-top:20px;">
+            Methodology
+          </h4>
+
+          <ul class="card-list">
+            <li>Image loading and format validation.</li>
+            <li>Image resizing and pixel normalization.</li>
+            <li>Image augmentation, including flips, rotations, and zoom.</li>
+            <li>Model training and validation.</li>
+            <li>Performance comparison and result visualization.</li>
+          </ul>
+
+          <h4 class="card-title" style="margin-top:20px;">
+            Best Reported Result
+          </h4>
+
+          <p class="card-description">
+            Vision Transformer (ViT), which uses a self-attention
+            mechanism, achieved the best reported accuracy of 99.61%
+            in the project evaluation.
+          </p>
+
+          <p class="note">
+            Note: Specify whether 99.61% is validation accuracy or
+            test accuracy according to your actual results. This
+            academic project is not, by itself, evidence of
+            clinical validation or a clinically approved diagnostic tool.
+          </p>
+
+          <div class="skills-flex">
+            <span class="metric-badge">Python</span>
+            <span class="metric-badge">Anaconda</span>
+            <span class="metric-badge">Jupyter Notebook</span>
+            <span class="metric-badge">Deep Learning</span>
+            <span class="metric-badge">Medical AI</span>
+          </div>
+
+          <div class="project-links">
+
+            <!-- Replace the placeholder with your actual repository URL -->
+            <a
+              class="project-link"
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer">
+              View GitHub Repository ↗
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 2 -->
+
+        <article class="animated-card project-card card-accent-blue">
+
+          <span class="project-label">
+            Android Application
+          </span>
+
+          <div class="card-heading-row">
+
+            <h3 class="project-title">
+              Android Calculator Application
+            </h3>
+
+            <span class="card-date">2025</span>
+
+          </div>
+
+          <p class="project-subtitle">
+            Mobile Development | Java | Android Studio
+          </p>
+
+          <p class="card-description">
+            Developed an Android calculator application that
+            provides a simple interface for performing arithmetic
+            calculations. The project combines Java application
+            logic with XML-based interface layouts.
+          </p>
+
+          <h4 class="card-title">Key Features</h4>
+
+          <ul class="card-list">
+            <li>Basic arithmetic operations.</li>
+            <li>Decimal input and bracket support.</li>
+            <li>Clear and all-clear functionality.</li>
+            <li>Handling of invalid expressions.</li>
+            <li>Handling of division-by-zero cases.</li>
+            <li>Android user interface designed with XML layouts.</li>
+          </ul>
+
+          <h4 class="card-title" style="margin-top:20px;">
+            Technologies Used
+          </h4>
+
+          <div class="skills-flex">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Android Studio</span>
+            <span class="skill-tag">XML</span>
+            <span class="skill-tag">Application Logic</span>
+          </div>
+
+          <div class="project-links">
+
+            <!-- Replace the placeholder with your actual repository URL -->
+            <a
+              class="project-link"
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer">
+              View GitHub Repository ↗
+            </a>
+
+          </div>
+
+        </article>
+
+      </section>
+
+      <!-- RESEARCH INTERESTS -->
+
+      <section class="section" id="research">
+
+        <h2 class="section-title">
+          <span class="section-number">05</span>
+          Research Interests
+        </h2>
+
+        <div class="animated-card">
+
+          <h3 class="card-title">
+            Areas I Aim to Explore Further
+          </h3>
+
+          <p class="card-description">
+            My research interests have developed through my
+            undergraduate Computer Science studies and my final-year
+            project in deep learning-based MRI image classification.
+          </p>
+
+          <div class="skills-flex">
+            <span class="skill-tag">Artificial Intelligence</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Deep Learning</span>
+            <span class="skill-tag">Computer Vision</span>
+            <span class="skill-tag">Medical Image Analysis</span>
+            <span class="skill-tag">AI in Healthcare</span>
+            <span class="skill-tag">Vision Transformers</span>
+            <span class="skill-tag">Image Classification</span>
+          </div>
+
+          <p class="card-description">
+            For postgraduate study, I hope to build stronger
+            foundations in research methodology, advanced AI
+            techniques, model evaluation, and responsible
+            applications of machine learning.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- SKILLS -->
+
+      <section class="section" id="skills">
+
+        <h2 class="section-title">
+          <span class="section-number">06</span>
+          Technical Skills
+        </h2>
+
+        <p class="section-intro">
+          Skills and technologies relevant to my academic projects
+          and technical learning.
+        </p>
+
+        <div class="skills-layout">
+
+          <div class="skill-category">
+            <h3>Programming Languages</h3>
+            <div class="skills-flex">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>AI & Machine Learning</h3>
+            <div class="skills-flex">
+              <span class="skill-tag">Deep Learning</span>
+              <span class="skill-tag">CNN</span>
+              <span class="skill-tag">ResNet-50</span>
+              <span class="skill-tag">MobileNet</span>
+              <span class="skill-tag">ViT</span>
+              <span class="skill-tag">Swin Transformer</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Research & Data Processing</h3>
+            <div class="skills-flex">
+              <span class="skill-tag">Computer Vision</span>
+              <span class="skill-tag">Image Preprocessing</span>
+              <span class="skill-tag">Data Augmentation</span>
+              <span class="skill-tag">Model Evaluation</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Development Tools</h3>
+            <div class="skills-flex">
+              <span class="skill-tag">Jupyter Notebook</span>
+              <span class="skill-tag">Anaconda</span>
+              <span class="skill-tag">Android Studio</span>
+              <span class="skill-tag">Git & GitHub</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Web & Database Technologies</h3>
+            <div class="skills-flex">
+              <span class="skill-tag">Flask</span>
+              <span class="skill-tag">SQLite</span>
+              <span class="skill-tag">XML</span>
+              <span class="skill-tag">Jinja2</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Productivity Software</h3>
+            <div class="skills-flex">
+              <span class="skill-tag">Microsoft Word</span>
+              <span class="skill-tag">Microsoft PowerPoint</span>
+              <span class="skill-tag">Microsoft Excel</span>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- CERTIFICATIONS -->
+
+      <section class="section" id="credentials">
+
+        <h2 class="section-title">
+          <span class="section-number">07</span>
+          Certifications & Online Learning
+        </h2>
+
+        <p class="section-intro">
+          Selected certificates and professional learning activities.
+        </p>
+
+        <div class="certificate-grid">
+
+          <article class="animated-card certificate-card">
+
+            <h3 class="card-title">
+              Google Cybersecurity Professional Certificate
+            </h3>
+
+            <p class="certificate-provider">
+              Google | Completed January 2025
+            </p>
+
+            <p class="card-description">
+              Eight-course professional certificate covering
+              cybersecurity fundamentals, network security, Linux,
+              SQL, Python, threat detection, incident response,
+              and career preparation.
+            </p>
+
+          </article>
+
+          <article class="animated-card certificate-card">
+
+            <h3 class="card-title">
+              Executive Masterclass on Rights-Based Digital Transformation for UN Senior Leadership
+            </h3>
+
+            <p class="certificate-provider">
+              UNICEF | September 2026
+            </p>
+
+            <p class="card-description">
+              Executive masterclass focused on rights-based
+              digital transformation.
+            </p>
+
+          </article>
+
+          <article class="animated-card certificate-card">
+
+            <h3 class="card-title">
+              Forests and Transparency under the Paris Agreement
+            </h3>
+
+            <p class="certificate-provider">
+              FAO eLearning Academy | September 2026
+            </p>
+
+            <p class="card-description">
+              Online learning covering forests and transparency
+              under the Paris Agreement.
+            </p>
+
+          </article>
+
+          <article class="animated-card certificate-card">
+
+            <h3 class="card-title">
+              Liquid Trees Supporter Certificate
+            </h3>
+
+            <p class="certificate-provider">
+              September 2024
+            </p>
+
+            <p class="card-description">
+              Certificate associated with an environmental
+              initiative focused on microalgae and sustainability.
+            </p>
+
+          </article>
+
+          <article class="animated-card certificate-card">
+
+            <h3 class="card-title">
+              Women Leadership and Decision Making
+            </h3>
+
+            <p class="certificate-provider">
+              UN Women | Verify current status
+            </p>
+
+            <p class="card-description">
+              Add to the completed-certifications list only after
+              completing the course and receiving the certificate.
+              If still in progress, identify it as in progress.
+            </p>
+
+          </article>
+
+        </div>
+
+        <p class="note" style="margin-top:15px;">
+          You can add your other completed IBM SkillsBuild, Kaggle,
+          or ADBI courses after verifying their exact certificate
+          titles and completion dates. Only list courses you have
+          actually completed as completed certifications.
+        </p>
+
+      </section>
+
+      <!-- HONOURS & AWARDS -->
+
+      <section class="section" id="honors">
+
+        <h2 class="section-title">
+          <span class="section-number">08</span>
+          Honours & Awards
+        </h2>
+
+        <div class="animated-card card-accent-green">
+
+          <div class="card-heading-row">
+
+            <h3 class="card-title">
+              Prime Minister's Laptop Scheme
+            </h3>
+
+            <span class="card-date">2026</span>
+
+          </div>
+
+          <p class="card-meta">
+            Higher Education Commission (HEC), Pakistan
+          </p>
+
+          <p class="card-description">
+            Recognition associated with the Prime Minister's
+            Laptop Scheme. Describe your selection and award
+            according to your official notification or certificate.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- ACTIVITIES -->
+
+      <section class="section" id="activities">
+
+        <h2 class="section-title">
+          <span class="section-number">09</span>
+          Conferences & Co-Curricular Activities
+        </h2>
+
+        <div class="animated-card">
+
+          <div class="card-heading-row">
+
+            <h3 class="card-title">
+              2nd International Conference on Emerging Trends
+              in Business, Economics and IT (ICEBE&IT)
+            </h3>
+
+            <span class="card-date">February 2026</span>
+
+          </div>
+
+          <p class="card-meta">
+            Conference Certificate | February 2026
+          </p>
+
+          <p class="card-description">
+            Participation or completion associated with an
+            international conference addressing emerging trends
+            in business, economics, and information technology.
+            Use the precise participation description shown on
+            your certificate.
+          </p>
+
+        </div>
+
+        <div class="animated-card">
+
+          <div class="card-heading-row">
+
+            <h3 class="card-title">
+              Environmental Sustainability Initiative
+            </h3>
+
+            <span class="card-date">September 2024</span>
+
+          </div>
+
+          <p class="card-meta">
+            Liquid Trees Supporter Certificate
+          </p>
+
+          <p class="card-description">
+            Environmental sustainability-related certificate
+            associated with the Liquid Trees initiative.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- CONTACT -->
+
+      <section class="section" id="contact">
+
+        <h2 class="section-title">
+          <span class="section-number">10</span>
+          Contact & Professional Profiles
+        </h2>
+
+        <p class="section-intro">
+          For academic opportunities, postgraduate study,
+          or professional enquiries.
+        </p>
+
+        <div class="contact-grid">
+
+          <a
+            class="contact-item"
+            href="mailto:zoharashid94@gmail.com">
+
+            <span class="contact-label">Email</span>
+
+            <span class="contact-value">
+              zoharashid94@gmail.com
+            </span>
+
+          </a>
+
+          <a
+            class="contact-item"
+            href="https://www.linkedin.com/in/zoharashid318082328/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <span class="contact-label">LinkedIn</span>
+
+            <span class="contact-value">
+              View Professional Profile ↗
+            </span>
+
+          </a>
+
+          <!-- Replace with your actual GitHub profile URL -->
+          <a
+            class="contact-item"
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <span class="contact-label">GitHub</span>
+
+            <span class="contact-value">
+              View Code & Projects ↗
+            </span>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer class="footer">
+
+        <p>
+          Designed and maintained by Zoha Rashid
+        </p>
+
+        <p>
+          Computer Science | Academic Projects | Research Interests
+        </p>
+
+        <p>
+          © 2026 Zoha Rashid. All rights reserved.
+        </p>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
