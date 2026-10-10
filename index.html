@@ -1,96 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoha Rashid | Cyber Portfolio</title>
+  <!-- Tailwind CSS Play CDN for perfect modern styling and neon transitions -->
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    @keyframes subtlePan { 0% { background-position: 0% 0%; } 100% { background-position: 40px 40px; } }
+    .cyber-grid {
+      background-color: #050714;
+      background-image: 
+        linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.06) 0%, transparent 45%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+      animation: subtlePan 12s linear infinite;
+    }
+  </style>
+</head>
+<body class="cyber-grid text-gray-300 min-h-screen font-sans selection:bg-indigo-500 selection:text-white">
+
+  <div class="max-w-[750px] mx-auto px-5 py-12">
+    
+    <!-- HERO PROFILE HEADER -->
+    <header class="mb-12">
+      <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-right from-purple-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent mb-2">
+        Zoha Rashid
+      </h1>
+      <p class="text-indigo-400 text-lg font-semibold tracking-wide mb-4">
+        Computer Science Graduate | AI, Deep Learning & Computer Vision Specialist
+      </p>
+      <p class="text-gray-400 leading-relaxed text-[0.95rem]">
+        I am passionate about engineering automated computer vision frameworks and building scalable full-stack applications. I specialize in bridging advanced deep learning models with responsive architectures to solve medical imaging workflows.
+      </p>
+    </header>
+
+    <!-- METRICS PARAMETERS GRID -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
+      <div class="bg-gradient-to-br from-[#121524] to-[#08090f] border border-[#222947] p-4 rounded-xl text-center transition-all duration-300 hover:scale-[1.04] hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+        <div class="text-[0.7rem] text-gray-500 uppercase font-bold tracking-wider mb-1">Academic Honor</div>
+        <div class="text-sm font-bold text-purple-200">National Merit</div>
+      </div>
+      <div class="bg-gradient-to-br from-[#121524] to-[#08090f] border border-[#222947] p-4 rounded-xl text-center transition-all duration-300 hover:scale-[1.04] hover:border-indigo-500 hover:shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+        <div class="text-[0.7rem] text-gray-500 uppercase font-bold tracking-wider mb-1">Core Expertise</div>
+        <div class="text-sm font-bold text-indigo-200">Computer Vision</div>
+      </div>
+      <div class="bg-gradient-to-br from-[#121524] to-[#08090f] border border-[#222947] p-4 rounded-xl text-center transition-all duration-300 hover:scale-[1.04] hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+        <div class="text-[0.7rem] text-gray-500 uppercase font-bold tracking-wider mb-1">Stack Integration</div>
+        <div class="text-sm font-bold text-purple-200">Flask Full-Stack</div>
+      </div>
+      <div class="bg-gradient-to-br from-[#121524] to-[#08090f] border border-[#222947] p-4 rounded-xl text-center transition-all duration-300 hover:scale-[1.04] hover:border-indigo-500 hover:shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+        <div class="text-[0.7rem] text-gray-500 uppercase font-bold tracking-wider mb-1">Global Training</div>
+        <div class="text-sm font-bold text-indigo-200">4+ Frameworks</div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="mb-12">
+      <h2 class="text-xl font-bold text-purple-400 border-b border-[#1f2335] pb-2 mb-6">Education</h2>
+      <div class="pl-4 border-l-2 border-indigo-600">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <h3 class="text-md font-semibold text-gray-100">BS in Computer Science (BSCS)</h3>
+          <span class="text-xs text-gray-500 font-medium">2022 – 2026</span>
+        </div>
+        <p class="text-sm text-gray-400 mt-1">Govt. Sadiq College Women University, Bahawalpur</p>
+        <div class="text-xs text-purple-300 mt-3 bg-purple-950/30 px-3 py-2 rounded-lg border border-purple-900/60 inline-block shadow-sm">
+          ✨ Prime Minister's Laptop Scheme Winner — National Academic Merit Award.
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="mb-12">
+      <h2 class="text-xl font-bold text-purple-400 border-b border-[#1f2335] pb-2 mb-6">Work Experience</h2>
+      <div class="bg-gradient-to-br from-[#0f111a] to-[#07080d] border border-[#1f243a] p-5 rounded-2xl transition-all duration-300 hover:translate-y-[-4px] hover:border-indigo-500 hover:shadow-[0_12px_25px_-10px_rgba(99,102,241,0.15)]">
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
+          <h3 class="text-[1.05rem] font-bold text-indigo-300">Python Full-Stack Developer Intern</h3>
+          <span class="text-xs text-gray-500 font-medium">Sep 2026 – Oct 2026</span>
+        </div>
+        <p class="text-sm text-gray-400 font-medium mb-4">Barakah TechLabs – Pakistan</p>
+        <ul class="text-[0.875rem] text-gray-400 list-disc pl-5 space-y-2 leading-relaxed">
+          <li>Engineered a database-backed web portal using Flask and SQLite3 to streamline logging architectures.</li>
+          <li>Designed system access paths by deploying Flask-Login session authentication blocks.</li>
+          <li>Built scalable REST API routes to retrieve operational database parameters as raw JSON arrays.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TECHNICAL PROJECTS -->
+    <section class="mb-12">
+      <h2 class="text-xl font-bold text-purple-400 border-b border-[#1f2335] pb-2 mb-6">Technical Projects</h2>
+      <div class="space-y-5">
+        <div class="bg-gradient-to-br from-[#0f111a] to-[#07080d] border border-[#1f243a] p-5 rounded-2xl transition-all duration-300 hover:translate-y-[-4px] hover:border-indigo-500 hover:shadow-[0_12px_25px_-10px_rgba(99,102,241,0.15)]">
+          <h3 class="text-[1.1rem] font-bold text-gray-100 mb-2">Brain Tumor Identification Framework</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">Built an automated clinical classification system benchmarking CNN, ResNet-50, and MobileNet structures. Implemented Vision Transformers (ViT) with built-in self-attention mechanical pathways to resolve validation parameters at 99.61% accuracy output.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[0.7rem] bg-[#131520] text-indigo-300 border border-[#2e324e] px-2.5 py-1 rounded-full font-semibold transition-all hover:bg-indigo-600 hover:text-white cursor-pointer">Deep Learning</span>
+            <span class="text-[0.7rem] bg-[#131520] text-indigo-300 border border-[#2e324e] px-2.5 py-1 rounded-full font-semibold transition-all hover:bg-indigo-600 hover:text-white cursor-pointer">Vision Transformers</span>
+            <span class="text-[0.7rem] bg-[#131520] text-indigo-300 border border-[#2e324e] px-2.5 py-1 rounded-full font-semibold transition-all hover:bg-indigo-600 hover:text-white cursor-pointer">Computer Vision</span>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-[#0f111a] to-[#07080d] border border-[#1f243a] p-5 rounded-2xl transition-all duration-300 hover:translate-y-[-4px] hover:border-indigo-500 hover:shadow-[0_12px_25px_-10px_rgba(99,102,241,0.15)]">
+          <h3 class="text-[1.1rem] font-bold text-gray-100 mb-2">MVC Android Calculator Application</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">Developed a standalone native execution layout leveraging strict Model-View-Controller backend workflows. Engineered complex layout processing structures in Java to calculate arithmetic parameters fluidly.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[0.7rem] bg-[#131520] text-indigo-300 border border-[#2e324e] px-2.5 py-1 rounded-full font-semibold transition-all hover:bg-indigo-600 hover:text-white cursor-pointer">Java</span>
+            <span class="text-[0.7rem] bg-[#131520] text-indigo-300 border border-[#2e324e] px-2.5 py-1 rounded-full font-semibold transition-all hover:bg-indigo-600 hover:text-white cursor-pointer">Android Studio</span>
+            <span class="text-[0.7rem] bg-[#131520] text-indigo-300 border border-[#2e324e] px-2.5 py-1 rounded-full font-semibold transition-all hover:bg-indigo-600 hover:text-white cursor-pointer">MVC Pattern</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL CREDENTIALS -->
+    <section class="mb-12">
+      <h2 class="text-xl font-bold text-purple-400 border-b border-[#1f2335] pb-2 mb-6">Global Credentials & Impact</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-gradient-to-br from-[#0f111a] to-[#07080d] border border-[#1f243a] p-4 rounded-xl transition-all duration-300 hover:translate-y-[-3px] hover:border-purple-500">
+          <h4 class="text-[0.95rem] font-semibold text-purple-200 mb-1">Google Cybersecurity Certificate</h4>
+          <p class="text-xs text-gray-400 leading-relaxed">Expertise in deployment network monitoring frameworks, Python scripting pipelines, and structural SQL logs.</p>
+        </div>
+        <div class="bg-gradient-to-br from-[#0f111a] to-[#07080d] border border-[#1f243a] p-4 rounded-xl transition-all duration-300 hover:translate-y-[-3px] hover:border-purple-500">
+          <h4 class="text-[0.95rem] font-semibold text-purple-200 mb-1">IBM SkillsBuild AI Training</h4>
+
