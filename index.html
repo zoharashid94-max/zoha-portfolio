@@ -2,10 +2,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080b18" />
-  <meta name="description" content="Zoha Rashid — Computer Science graduate interested in Artificial Intelligence, Deep Learning, and Computer Vision." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Zoha Rashid — Computer Science graduate interested in Artificial Intelligence, Deep Learning and Computer Vision.">
   <title>Zoha Rashid | Computer Science Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,7 @@
   <style>
     :root {
       --bg: #080b18;
-      --panel: rgba(16, 22, 43, 0.82);
-      --panel-light: #111831;
+      --panel: rgba(17, 24, 49, 0.78);
       --text: #f3f5ff;
       --muted: #a5aec9;
       --purple: #a78bfa;
@@ -39,8 +38,8 @@
 
     body {
       font-family: "DM Sans", sans-serif;
-      background: var(--bg);
       color: var(--text);
+      background: var(--bg);
       line-height: 1.7;
       overflow-x: hidden;
     }
@@ -49,36 +48,33 @@
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 15% 10%, rgba(126, 87, 255, .16), transparent 36%),
-        radial-gradient(ellipse at 88% 28%, rgba(47, 174, 235, .11), transparent 32%),
-        radial-gradient(ellipse at 48% 85%, rgba(113, 75, 222, .09), transparent 40%),
+        radial-gradient(ellipse at 12% 10%, rgba(126,87,255,.19), transparent 37%),
+        radial-gradient(ellipse at 90% 30%, rgba(47,174,235,.13), transparent 34%),
+        radial-gradient(ellipse at 45% 90%, rgba(113,75,222,.12), transparent 40%),
         #080b18;
+      animation: backgroundGlow 12s ease-in-out infinite alternate;
     }
 
     body::after {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
-      opacity: .22;
+      opacity: .23;
       background-image:
-        linear-gradient(rgba(143, 163, 224, .10) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(143, 163, 224, .10) 1px, transparent 1px);
+        linear-gradient(rgba(143,163,224,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(143,163,224,.12) 1px, transparent 1px);
       background-size: 54px 54px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
     }
 
     a {
       color: inherit;
       text-decoration: none;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
@@ -90,7 +86,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 11, 24, .78);
+      background: rgba(8,11,24,.82);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(18px);
     }
@@ -106,20 +102,20 @@
     .brand {
       font-family: "Space Grotesk", sans-serif;
       font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -.6px;
+      font-size: 21px;
+      letter-spacing: -.7px;
       white-space: nowrap;
     }
 
-    .brand span {
+    .brand-highlight {
       color: var(--purple);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 23px;
       flex-wrap: wrap;
+      gap: 20px;
     }
 
     .nav-links a {
@@ -138,19 +134,25 @@
       background: transparent;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       font-size: 19px;
       cursor: pointer;
     }
+
+    /* HERO */
 
     .hero {
       min-height: 650px;
       display: grid;
       grid-template-columns: 1.3fr .7fr;
       align-items: center;
-      gap: 65px;
+      gap: 55px;
       padding-top: 75px;
-      padding-bottom: 90px;
+      padding-bottom: 85px;
+    }
+
+    .hero-copy {
+      animation: enterLeft .9s ease both;
     }
 
     .eyebrow {
@@ -158,11 +160,11 @@
       align-items: center;
       gap: 10px;
       color: var(--blue);
-      border: 1px solid rgba(101, 213, 255, .25);
-      background: rgba(101, 213, 255, .06);
+      border: 1px solid rgba(101,213,255,.25);
+      background: rgba(101,213,255,.06);
       border-radius: 100px;
       padding: 7px 13px;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       margin-bottom: 25px;
@@ -174,6 +176,7 @@
       border-radius: 50%;
       background: #75e7bd;
       box-shadow: 0 0 12px #75e7bd;
+      animation: pulse 2s infinite;
     }
 
     h1, h2, h3, h4 {
@@ -184,7 +187,7 @@
     .hero h1 {
       font-size: clamp(43px, 6.5vw, 78px);
       letter-spacing: -3px;
-      margin-bottom: 16px;
+      margin-bottom: 17px;
     }
 
     .gradient-text {
@@ -204,15 +207,15 @@
     .hero-description {
       max-width: 650px;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.95;
+      font-size: 14px;
+      line-height: 2;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 13px;
-      margin-top: 30px;
+      margin-top: 29px;
     }
 
     .btn {
@@ -222,7 +225,7 @@
       gap: 9px;
       padding: 12px 19px;
       border-radius: 11px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid var(--border);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
@@ -230,18 +233,18 @@
 
     .btn:hover {
       transform: translateY(-3px);
-      border-color: rgba(167, 139, 250, .6);
+      border-color: rgba(167,139,250,.65);
     }
 
     .btn-primary {
       color: #080b18;
       background: var(--gradient);
       border: none;
-      box-shadow: 0 8px 30px rgba(120, 110, 250, .16);
+      box-shadow: 0 8px 30px rgba(120,110,250,.16);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 10px 34px rgba(120, 110, 250, .3);
+      box-shadow: 0 10px 34px rgba(120,110,250,.32);
     }
 
     .btn-secondary {
@@ -260,7 +263,7 @@
       border: 1px solid var(--border);
       background: rgba(255,255,255,.025);
       color: #c5cce2;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 9px;
       font-size: 12px;
       transition: all .25s ease;
@@ -269,31 +272,36 @@
     .social-links a:hover {
       color: var(--blue);
       border-color: var(--blue);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 22px rgba(101,213,255,.08);
     }
+
+    /* ANIMATED INITIALS */
 
     .hero-visual {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 330px;
+      min-height: 350px;
       position: relative;
+      animation: enterRight 1s ease .12s both;
     }
 
     .orbit {
-      width: 275px;
-      height: 275px;
+      width: 270px;
+      height: 270px;
       border-radius: 50%;
       border: 1px solid rgba(167,139,250,.38);
       display: grid;
       place-items: center;
       position: relative;
-      box-shadow: 0 0 80px rgba(119, 87, 255, .12),
-                  inset 0 0 65px rgba(119, 87, 255, .07);
+      box-shadow: 0 0 80px rgba(119,87,255,.12),
+                  inset 0 0 65px rgba(119,87,255,.07);
       animation: float 6s ease-in-out infinite;
     }
 
-    .orbit::before, .orbit::after {
+    .orbit::before,
+    .orbit::after {
       content: "";
       position: absolute;
       border: 1px solid rgba(101,213,255,.2);
@@ -329,31 +337,35 @@
       font-family: "Space Grotesk", sans-serif;
       font-size: 47px;
       font-weight: 700;
-      letter-spacing: -4px;
-      color: #fff;
+      letter-spacing: -3px;
+      color: white;
       background: linear-gradient(140deg, #8b5cf6, #273c81 70%, #102d45);
-      box-shadow: 0 18px 65px rgba(108, 87, 255, .35);
+      box-shadow: 0 18px 65px rgba(108,87,255,.35);
       transform: rotate(-5deg);
+      animation: tilt 5s ease-in-out infinite;
     }
 
     .float-tag {
       position: absolute;
-      background: rgba(17, 24, 49, .93);
+      background: rgba(17,24,49,.95);
       border: 1px solid var(--border);
       padding: 9px 13px;
       border-radius: 11px;
-      font-size: 11px;
+      font-size: 10px;
       color: #d8def4;
       box-shadow: 0 12px 35px rgba(0,0,0,.2);
+      animation: tagFloat 4s ease-in-out infinite;
     }
 
-    .tag-one { top: 12%; right: -3%; }
-    .tag-two { bottom: 15%; left: -5%; }
-    .tag-three { bottom: 4%; right: 0; }
+    .tag-one { top: 12%; right: -5%; }
+    .tag-two { bottom: 15%; left: -7%; animation-delay: .7s; }
+    .tag-three { bottom: 4%; right: 0; animation-delay: 1.3s; }
+
+    /* SECTIONS */
 
     .section {
-      padding: 80px 0;
-      border-top: 1px solid rgba(157, 173, 230, .09);
+      padding: 78px 0;
+      border-top: 1px solid rgba(157,173,230,.09);
     }
 
     .section-heading {
@@ -361,7 +373,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 25px;
-      margin-bottom: 35px;
+      margin-bottom: 34px;
     }
 
     .section-kicker {
@@ -374,27 +386,45 @@
     }
 
     .section-heading h2 {
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(28px,4vw,40px);
       letter-spacing: -1.3px;
     }
 
     .section-note {
       color: var(--muted);
-      max-width: 400px;
-      font-size: 13px;
+      max-width: 390px;
+      font-size: 12px;
     }
 
     .panel {
       border: 1px solid var(--border);
-      background: linear-gradient(145deg, rgba(19,26,50,.86), rgba(12,17,34,.85));
+      background: linear-gradient(145deg, rgba(19,26,50,.86), rgba(12,17,34,.88));
       border-radius: 18px;
       padding: 26px;
       transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+      transition: left .7s ease;
+    }
+
+    .panel:hover::before {
+      left: 140%;
     }
 
     .panel:hover {
       border-color: rgba(167,139,250,.42);
       box-shadow: 0 18px 50px rgba(0,0,0,.15);
+      transform: translateY(-3px);
     }
 
     .about-grid {
@@ -405,7 +435,7 @@
 
     .about-copy {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       line-height: 2;
     }
 
@@ -441,12 +471,12 @@
 
     .fact span:last-child {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 15px;
       margin-top: 22px;
     }
@@ -471,12 +501,14 @@
 
     .stat span {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
     }
+
+    /* EDUCATION AND EXPERIENCE */
 
     .timeline {
       display: grid;
-      gap: 18px;
+      gap: 24px;
     }
 
     .timeline-card {
@@ -499,26 +531,27 @@
 
     .date {
       color: var(--blue);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: .5px;
+      letter-spacing: .6px;
       margin-bottom: 7px;
     }
 
-    .timeline-card h3 {
+    .timeline-card h3,
+    .experience-card h3 {
       font-size: 18px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .institution {
       color: #c4cbe2;
-      font-size: 13px;
+      font-size: 12px;
       margin-bottom: 10px;
     }
 
     .details {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.9;
     }
 
@@ -528,9 +561,11 @@
       margin-bottom: 4px;
     }
 
+    /* PROJECTS */
+
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 22px;
     }
 
@@ -565,18 +600,18 @@
       color: var(--blue);
       border-radius: 50px;
       padding: 5px 10px;
-      font-size: 10px;
+      font-size: 9px;
       white-space: nowrap;
     }
 
     .project-card h3 {
-      font-size: 21px;
+      font-size: 20px;
       margin-bottom: 13px;
     }
 
     .project-card p {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.9;
       margin-bottom: 15px;
     }
@@ -606,14 +641,16 @@
       padding: 5px 9px;
     }
 
+    /* SKILLS */
+
     .skills-layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 17px;
     }
 
     .skill-group h3 {
-      font-size: 15px;
+      font-size: 14px;
       margin-bottom: 15px;
     }
 
@@ -621,9 +658,11 @@
       margin-bottom: 0;
     }
 
+    /* CERTIFICATES */
+
     .certificate-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 16px;
     }
 
@@ -631,7 +670,6 @@
       display: flex;
       gap: 15px;
       align-items: flex-start;
-      padding: 20px;
     }
 
     .certificate-icon {
@@ -647,16 +685,18 @@
     }
 
     .certificate h3 {
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.6;
       margin-bottom: 6px;
     }
 
     .certificate p {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
       line-height: 1.7;
     }
+
+    /* AWARD */
 
     .award-card {
       display: grid;
@@ -688,34 +728,38 @@
 
     .award-card p {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.9;
     }
+
+    /* VOLUNTEERING */
 
     .activity-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 20px;
-    }
-
-    .activity-card h3 {
-      font-size: 18px;
-      margin: 12px 0 8px;
-    }
-
-    .activity-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
     }
 
     .activity-icon {
       font-size: 25px;
     }
 
+    .activity-card h3 {
+      font-size: 17px;
+      margin: 12px 0 8px;
+    }
+
+    .activity-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* LANGUAGES AND INTERESTS */
+
     .language-list {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 15px;
     }
 
@@ -727,13 +771,13 @@
     }
 
     .language-item h3 {
-      font-size: 15px;
+      font-size: 14px;
       margin-bottom: 5px;
     }
 
     .language-item p {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .interests {
@@ -748,66 +792,70 @@
       border: 1px solid var(--border);
       color: #dce2f7;
       background: rgba(255,255,255,.025);
-      font-size: 12px;
+      font-size: 11px;
+      transition: all .25s ease;
     }
 
-    .contact-panel {
-      padding: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
+    .interest:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    /* ENDING */
+
+    .closing {
+      text-align: center;
+      padding: 68px 25px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
       background:
-        radial-gradient(ellipse at 100% 0, rgba(101,213,255,.1), transparent 45%),
-        radial-gradient(ellipse at 0 100%, rgba(167,139,250,.12), transparent 45%),
-        var(--panel);
+        radial-gradient(ellipse at 50% 0, rgba(167,139,250,.14), transparent 65%),
+        rgba(17,24,49,.62);
+      position: relative;
+      overflow: hidden;
     }
 
-    .contact-panel h2 {
-      font-size: clamp(25px, 4vw, 37px);
-      margin-bottom: 12px;
+    .closing h2 {
+      font-size: clamp(27px,4vw,40px);
+      margin-bottom: 15px;
     }
 
-    .contact-panel p {
+    .closing p {
       color: var(--muted);
       font-size: 13px;
-      max-width: 580px;
+      max-width: 620px;
+      margin: 0 auto;
     }
 
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex-shrink: 0;
+    .closing-line {
+      width: 75px;
+      height: 3px;
+      border-radius: 20px;
+      background: var(--gradient);
+      margin: 0 auto 24px;
+      box-shadow: 0 0 20px rgba(167,139,250,.4);
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 27px 0;
+      padding: 25px 0;
+      margin-top: 65px;
     }
 
     .footer-inner {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 20px;
+      text-align: center;
       color: var(--muted);
       font-size: 11px;
     }
 
-    .footer-links {
-      display: flex;
-      gap: 16px;
-    }
+    /* ANIMATIONS */
 
-    .footer-links a:hover {
-      color: var(--blue);
-    }
-
-    /* Entrance animations */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(25px);
       transition: opacity .75s ease, transform .75s ease;
     }
 
@@ -816,20 +864,12 @@
       transform: translateY(0);
     }
 
-    .hero-copy {
-      animation: enter-left .9s ease both;
-    }
-
-    .hero-visual {
-      animation: enter-right 1s ease .12s both;
-    }
-
-    @keyframes enter-left {
+    @keyframes enterLeft {
       from { opacity: 0; transform: translateX(-28px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
-    @keyframes enter-right {
+    @keyframes enterRight {
       from { opacity: 0; transform: translateX(28px); }
       to { opacity: 1; transform: translateX(0); }
     }
@@ -843,19 +883,44 @@
       to { transform: rotate(360deg); }
     }
 
+    @keyframes tilt {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes tagFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -6px; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 6px #75e7bd; }
+      50% { box-shadow: 0 0 16px #75e7bd; }
+    }
+
+    @keyframes backgroundGlow {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(12deg); }
+    }
+
     @media (max-width: 900px) {
       .nav-links { gap: 12px; }
-      .nav-links a { font-size: 11px; }
+      .nav-links a { font-size: 10px; }
       .hero { gap: 25px; }
       .orbit { width: 225px; height: 225px; }
       .monogram { width: 120px; height: 120px; font-size: 39px; }
-      .tag-one { right: -5%; }
     }
 
     @media (max-width: 720px) {
-      .container { width: min(100% - 30px, var(--max-width)); }
-      .nav { min-height: 68px; flex-wrap: wrap; }
+      .container { width: min(calc(100% - 30px), var(--max-width)); }
+
+      .nav {
+        min-height: 68px;
+        flex-wrap: wrap;
+      }
+
       .menu-toggle { display: block; }
+
       .nav-links {
         display: none;
         width: 100%;
@@ -864,36 +929,61 @@
         align-items: flex-start;
         gap: 0;
       }
+
       .nav-links.open { display: flex; }
-      .nav-links a { width: 100%; padding: 9px 0; font-size: 13px; }
+
+      .nav-links a {
+        width: 100%;
+        padding: 9px 0;
+        font-size: 12px;
+      }
+
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 65px;
+        padding-top: 55px;
         padding-bottom: 55px;
-        gap: 40px;
+        gap: 35px;
       }
+
       .hero-copy { order: 1; }
-      .hero-visual { order: 0; min-height: 250px; }
-      .orbit { width: 190px; height: 190px; }
-      .monogram { width: 100px; height: 100px; font-size: 34px; }
-      .float-tag { font-size: 10px; }
-      .tag-one { right: 2%; top: 5%; }
-      .tag-two { left: 2%; bottom: 8%; }
-      .tag-three { right: 3%; bottom: 0; }
+      .hero-visual { order: 0; min-height: 240px; }
+
+      .orbit { width: 185px; height: 185px; }
+      .monogram { width: 98px; height: 98px; font-size: 33px; }
+
+      .float-tag { font-size: 9px; }
+      .tag-one { right: 1%; top: 5%; }
+      .tag-two { left: 1%; bottom: 8%; }
+      .tag-three { right: 2%; bottom: 0; }
+
       .hero h1 { letter-spacing: -2px; }
-      .section { padding: 58px 0; }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-      .about-grid, .project-grid, .skills-layout,
-      .certificate-grid, .activity-grid { grid-template-columns: 1fr; }
-      .stats-grid { gap: 9px; }
-      .stat { padding: 14px 7px; }
-      .stat strong { font-size: 22px; }
-      .stat span { font-size: 10px; }
-      .panel { padding: 21px; }
-      .award-card { grid-template-columns: 1fr; padding: 23px; }
+      .section { padding: 56px 0; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .about-grid,
+      .project-grid,
+      .skills-layout,
+      .certificate-grid,
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid { gap: 8px; }
+      .stat { padding: 14px 6px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 9px; }
+
+      .panel { padding: 20px; }
+      .award-card { grid-template-columns: 1fr; padding: 22px; }
       .language-list { grid-template-columns: 1fr; }
-      .contact-panel { flex-direction: column; align-items: flex-start; padding: 25px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .closing { padding: 45px 20px; }
+
+      footer { margin-top: 45px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -903,7 +993,11 @@
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
       }
-      .reveal { opacity: 1; transform: none; }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -911,9 +1005,10 @@
 <body>
   <header class="topbar">
     <div class="container nav">
-      <a href="#home" class="brand">Zoha<span>.</span> Rashid</a>
+      <a href="#home" class="brand">Zoha <span class="brand-highlight">Rashid</span></a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
@@ -922,9 +1017,9 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#certifications">Certifications</a>
-        <a href="#recognition">Recognition</a>
+        <a href="#recognition">Awards</a>
         <a href="#volunteering">Volunteering</a>
-        <a href="#contact">Contact</a>
+        <a href="#languages">Languages</a>
       </nav>
     </div>
   </header>
@@ -933,32 +1028,41 @@
     <!-- HERO -->
     <section class="container hero" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> Computer Science · AI & Deep Learning</div>
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          Computer Science · AI & Deep Learning
+        </div>
+
         <h1>Hi, I'm <span class="gradient-text">Zoha Rashid</span></h1>
+
         <h2>Computer Science Graduate | Exploring AI & Computer Vision</h2>
 
         <p class="hero-description">
-          A Computer Science graduate with a CGPA of 3.55/4.00 and a strong interest in
-          Artificial Intelligence, Deep Learning, and Computer Vision. My final-year
-          project explored brain tumor classification from MRI images, with Vision
-          Transformer achieving 99.61% reported validation accuracy. I am interested
-          in advancing my knowledge through further study, research, and hands-on
-          technical work.
+          A Computer Science graduate with a CGPA of 3.55/4.00 and an interest
+          in Artificial Intelligence, Deep Learning, and Computer Vision.
+          My final-year project explored brain tumor classification from MRI
+          images, with Vision Transformer achieving 99.61% reported validation
+          accuracy. I am interested in advancing my knowledge through further
+          study, research, and practical technical work.
         </p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">Explore My Projects ↗</a>
-          <a class="btn btn-secondary" href="mailto:zoharashid94@gmail.com">Email Me ↗</a>
+          <a class="btn btn-secondary" href="#education">My Background ↓</a>
         </div>
 
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/zoharashid9/"
+             target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+          <a href="https://github.com/zoharashid94-max"
+             target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
           <a href="mailto:zoharashid94@gmail.com">Email ↗</a>
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Zoha Rashid initials illustration">
+      <div class="hero-visual" aria-label="Initials illustration">
         <div class="orbit">
           <div class="orbit-ring"></div>
           <div class="monogram">ZR</div>
@@ -975,53 +1079,71 @@
         <div class="section-heading">
           <div>
             <div class="section-kicker">A little about me</div>
-            <h2>Building a foundation in <span class="gradient-text">technology</span></h2>
+            <h2>My journey in <span class="gradient-text">computing</span></h2>
           </div>
-          <p class="section-note">Computing, problem-solving, and a growing interest in AI research.</p>
+          <p class="section-note">Technology, problem-solving, and an interest in AI research.</p>
         </div>
 
         <div class="about-grid">
           <div class="panel about-copy">
             <p>
-              I completed my BS in Computer Science at Government Sadiq College Women
-              University, Bahawalpur. During my studies, I worked on projects involving
-              deep learning for MRI image classification and Android application development.
+              I completed my BS in Computer Science at Government Sadiq College
+              Women University, Bahawalpur. During my studies, I worked on projects
+              involving deep learning for MRI image classification and Android
+              application development.
             </p>
             <p>
-              My technical interests include machine learning, medical image analysis,
-              computer vision, and Python-based application development. I enjoy learning
-              new technologies and applying computing concepts to practical problems.
+              My technical interests include machine learning, medical image
+              analysis, computer vision, and Python-based application development.
+              I enjoy learning new technologies and applying computing concepts
+              to practical problems.
             </p>
             <p>
-              I am looking forward to pursuing further studies and developing the
-              technical and research skills needed to contribute to meaningful projects.
+              I look forward to developing my technical and research skills through
+              advanced study and opportunities to work on meaningful projects.
             </p>
           </div>
 
           <div class="quick-facts">
             <div class="fact">
               <span class="fact-icon">⌘</span>
-              <div><strong>Primary Interest</strong><span>Artificial Intelligence & Deep Learning</span></div>
+              <div>
+                <strong>Area of Interest</strong>
+                <span>Artificial Intelligence & Deep Learning</span>
+              </div>
             </div>
+
             <div class="fact">
               <span class="fact-icon">⌖</span>
-              <div><strong>Based In</strong><span>Bahawalpur, Pakistan</span></div>
+              <div>
+                <strong>Location</strong>
+                <span>Bahawalpur, Pakistan</span>
+              </div>
             </div>
+
             <div class="fact">
-              <span class="fact-icon">✉</span>
-              <div><strong>Email</strong><span>zoharashid94@gmail.com</span></div>
-            </div>
-            <div class="fact">
-              <span class="fact-icon">◎</span>
-              <div><strong>Academic Goal</strong><span>Master's-level study and research</span></div>
+              <span class="fact-icon">⌬</span>
+              <div>
+                <strong>Research Focus</strong>
+                <span>Computer Vision & Medical Image Analysis</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="stats-grid">
-          <div class="stat"><strong>3.55/4.00</strong><span>BSCS CGPA</span></div>
-          <div class="stat"><strong>99.61%</strong><span>ViT reported validation accuracy</span></div>
-          <div class="stat"><strong>2</strong><span>Featured academic projects</span></div>
+          <div class="stat">
+            <strong>3.55/4.00</strong>
+            <span>BSCS CGPA</span>
+          </div>
+          <div class="stat">
+            <strong>99.61%</strong>
+            <span>ViT validation accuracy</span>
+          </div>
+          <div class="stat">
+            <strong>2</strong>
+            <span>Featured academic projects</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1040,11 +1162,14 @@
           <article class="timeline-card">
             <div class="date">2022 — 2026</div>
             <h3>Bachelor of Science in Computer Science (BSCS)</h3>
-            <div class="institution">Government Sadiq College Women University, Bahawalpur</div>
+            <div class="institution">
+              Government Sadiq College Women University, Bahawalpur
+            </div>
             <p class="details">
               CGPA: <strong>3.55 / 4.00</strong><br>
-              Academic focus and project work included deep learning, computer vision,
-              medical image classification, programming, and software development.
+              Studied computer science concepts and developed academic projects
+              in deep learning, computer vision, medical image classification,
+              programming, and software development.
             </p>
           </article>
 
@@ -1067,17 +1192,19 @@
           </div>
         </div>
 
-        <article class="panel">
+        <article class="panel experience-card">
           <div class="date">September 2026 — October 2026</div>
           <h3>Python Full-Stack Developer Intern</h3>
           <div class="institution">Barakah TechLabs · Pakistan</div>
+
           <ul class="details">
-            <li>Built a full-stack web application using Python and the Flask framework.</li>
+            <li>Built a full-stack web application using Python and Flask.</li>
             <li>Integrated an SQLite3 database to store and display form submissions.</li>
             <li>Implemented signup, login sessions, and access controls using Flask-Login.</li>
             <li>Developed REST API endpoints to return database records as JSON.</li>
-            <li>Used Jinja2 template inheritance and GitHub for code management and deployment workflow.</li>
+            <li>Used Jinja2 template inheritance and GitHub for code management.</li>
           </ul>
+
           <div class="tags" style="margin-top:18px">
             <span>Python</span><span>Flask</span><span>SQLite3</span>
             <span>Flask-Login</span><span>REST API</span><span>Jinja2</span><span>GitHub</span>
@@ -1094,7 +1221,9 @@
             <div class="section-kicker">Selected work</div>
             <h2>Projects & <span class="gradient-text">Research</span></h2>
           </div>
-          <p class="section-note">Academic projects applying machine learning and software development concepts.</p>
+          <p class="section-note">
+            Academic projects applying machine learning and software development concepts.
+          </p>
         </div>
 
         <div class="project-grid">
@@ -1103,22 +1232,32 @@
               <div class="project-symbol">⌬</div>
               <span class="pill">Final Year Project · 2025–2026</span>
             </div>
+
             <h3>Brain Tumor Identification Based on MRI Images Using Deep Learning</h3>
+
             <p>
-              A medical image classification project focused on distinguishing high-grade
-              from low-grade brain tumors using MRI images and deep learning architectures.
+              A medical image classification project focused on distinguishing
+              high-grade from low-grade brain tumors using MRI images and
+              deep learning architectures.
             </p>
+
             <ul class="details">
-              <li>Worked with a dataset of 6,674 MRI images: 3,453 high-grade and 3,221 low-grade.</li>
+              <li>Worked with 6,674 MRI images: 3,453 high-grade and 3,221 low-grade.</li>
               <li>Implemented and evaluated CNN, ResNet-50, MobileNet, Swin Transformer, and Vision Transformer models.</li>
               <li>Vision Transformer achieved the best reported validation accuracy of 99.61%.</li>
               <li>Applied image resizing, normalization, augmentation, and model evaluation.</li>
             </ul>
+
             <div class="tags">
               <span>Python</span><span>Deep Learning</span><span>ViT</span>
               <span>Computer Vision</span><span>MRI Analysis</span><span>Jupyter Notebook</span>
             </div>
-            <a class="btn btn-secondary" href="https://github.com/" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+
+            <a class="btn btn-secondary"
+               href="https://github.com/zoharashid94-max/brain-tumor-identification-deep-learning"
+               target="_blank" rel="noopener noreferrer">
+              View Project Code ↗
+            </a>
           </article>
 
           <article class="panel project-card">
@@ -1126,20 +1265,29 @@
               <div class="project-symbol">▦</div>
               <span class="pill">Academic Project · 2025</span>
             </div>
+
             <h3>Android Calculator Application</h3>
+
             <p>
-              An Android calculator application developed to perform everyday arithmetic
-              operations through a straightforward user interface.
+              An Android calculator application developed to perform everyday
+              arithmetic operations through a straightforward user interface.
             </p>
+
             <ul class="details">
-              <li>Developed the application using Java, Android Studio, and XML layouts.</li>
+              <li>Developed using Java, Android Studio, and XML layouts.</li>
               <li>Supported basic arithmetic, decimal values, and bracket-based expressions.</li>
               <li>Included clear/reset controls and handling for invalid expressions and division by zero.</li>
             </ul>
+
             <div class="tags">
               <span>Java</span><span>Android Studio</span><span>XML</span><span>UI Design</span>
             </div>
-            <a class="btn btn-secondary" href="https://github.com/" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+
+            <a class="btn btn-secondary"
+               href="https://github.com/zoharashid94-max/android-calculator-application"
+               target="_blank" rel="noopener noreferrer">
+              View Project Code ↗
+            </a>
           </article>
         </div>
       </div>
@@ -1160,7 +1308,7 @@
             <h3>Programming & Databases</h3>
             <div class="tags">
               <span>Python</span><span>Java</span><span>SQL</span>
-              <span>SQLite3</span><span>XML</span><span>RDBMS</span>
+              <span>SQLite3</span><span>XML</span>
             </div>
           </div>
 
@@ -1179,7 +1327,6 @@
               <span>Jupyter Notebook</span><span>Anaconda</span>
               <span>Flask</span><span>Jinja2</span><span>Flask-Login</span>
               <span>Android Studio</span><span>Git</span><span>GitHub</span>
-              <span>Bootstrap 5</span>
             </div>
           </div>
 
@@ -1204,7 +1351,6 @@
             <div class="section-kicker">Courses & learning</div>
             <h2>Certifications</h2>
           </div>
-          <p class="section-note">Courses and certificates listed in my current CV.</p>
         </div>
 
         <div class="certificate-grid">
@@ -1212,54 +1358,54 @@
             <div class="certificate-icon">⌁</div>
             <div>
               <h3>Google Cybersecurity Professional Certificate</h3>
-              <p>Google · Coursera · Completed January 2025</p>
-            </div>
-          </article>
-
-          <article class="panel certificate">
-            <div class="certificate-icon">⌘</div>
-            <div>
-              <h3>Intermediate Machine Learning</h3>
-              <p>Kaggle · 2026</p>
-            </div>
-          </article>
-
-          <article class="panel certificate">
-            <div class="certificate-icon">◎</div>
-            <div>
-              <h3>Executive Masterclass on Rights-Based Digital Transformation</h3>
-              <p>UNICEF · Agora · 2026</p>
-            </div>
-          </article>
-
-          <article class="panel certificate">
-            <div class="certificate-icon">✳</div>
-            <div>
-              <h3>Seizing the Full Potential of AI</h3>
-              <p>Asian Development Bank Institute (ADBI) · 2026</p>
-            </div>
-          </article>
-
-          <article class="panel certificate">
-            <div class="certificate-icon">✧</div>
-            <div>
-              <h3>Getting Started with Generative AI</h3>
-              <p>IBM SkillsBuild · 2026</p>
+              <p>Google · Coursera · 14 January 2025</p>
             </div>
           </article>
 
           <article class="panel certificate">
             <div class="certificate-icon">◌</div>
             <div>
+              <h3>Liquid Trees Supporter Certificate</h3>
+              <p>Liquid Trees · 16 September 2024</p>
+            </div>
+          </article>
+
+          <article class="panel certificate">
+            <div class="certificate-icon">◈</div>
+            <div>
+              <h3>2nd International Conference on Emerging Trends in Business, Economics and IT</h3>
+              <p>ICEBE&IT · 3 February 2026</p>
+            </div>
+          </article>
+
+          <article class="panel certificate">
+            <div class="certificate-icon">✳</div>
+            <div>
               <h3>Forests and Transparency under the Paris Agreement</h3>
-              <p>FAO eLearning Academy · Completed September 2026</p>
+              <p>FAO eLearning Academy · 14 September 2026</p>
+            </div>
+          </article>
+
+          <article class="panel certificate">
+            <div class="certificate-icon">◎</div>
+            <div>
+              <h3>Executive Masterclass on Rights-Based Digital Transformation for UN Senior Leadership</h3>
+              <p>UNICEF · 12 September 2026</p>
+            </div>
+          </article>
+
+          <article class="panel certificate">
+            <div class="certificate-icon">✧</div>
+            <div>
+              <h3>Women Leadership and Decision Making</h3>
+              <p>UN Women · In progress</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- AWARD -->
+    <!-- AWARDS -->
     <section class="section" id="recognition">
       <div class="container reveal">
         <div class="section-heading">
@@ -1276,20 +1422,19 @@
             <h3>Prime Minister's Laptop Scheme</h3>
             <div class="institution">Higher Education Commission (HEC), Pakistan</div>
             <p>
-              Received a laptop under the Prime Minister's Laptop Scheme in recognition
-              of my academic record and eligibility under the scheme.
+              Received a laptop under the Prime Minister's Laptop Scheme.
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- VOLUNTEERING AND ACTIVITIES -->
+    <!-- VOLUNTEERING -->
     <section class="section" id="volunteering">
       <div class="container reveal">
         <div class="section-heading">
           <div>
-            <div class="section-kicker">Community & participation</div>
+            <div class="section-kicker">Community involvement</div>
             <h2>Volunteering & Activities</h2>
           </div>
         </div>
@@ -1299,34 +1444,38 @@
             <div class="activity-icon">♡</div>
             <div class="date">University Daycare Centre</div>
             <h3>Daycare Teacher & Volunteer</h3>
-            <div class="institution">Government Sadiq College Women University, Bahawalpur</div>
+            <div class="institution">
+              Government Sadiq College Women University, Bahawalpur
+            </div>
             <p>
-              Participated in supporting early childhood education at the university
-              daycare centre. Responsibilities included helping manage daily learning
-              activities, designing simple educational games, and guiding young children
-              through interactive sessions in a safe and structured environment.
+              Supported early childhood education by helping manage daily learning
+              activities, designing simple educational games, and guiding young
+              children through interactive sessions in a safe and structured
+              environment.
             </p>
           </article>
 
           <article class="panel activity-card">
             <div class="activity-icon">🌱</div>
-            <div class="date">2024</div>
-            <h3>Certified Supporter</h3>
-            <div class="institution">Liquid Trees Initiative · Climate Action & Sustainability</div>
+            <div class="date">16 September 2024</div>
+            <h3>Liquid Trees Supporter</h3>
+            <div class="institution">Environmental Sustainability Initiative</div>
             <p>
-              Participated as a supporter of an initiative focused on environmental
-              sustainability and the role of microalgae in addressing pollution.
+              Supported an initiative focused on environmental sustainability
+              and the potential role of microalgae in addressing pollution.
             </p>
           </article>
 
           <article class="panel activity-card">
             <div class="activity-icon">◈</div>
-            <div class="date">2026</div>
-            <h3>2nd International Conference on Emerging Trends in Business, Economics and IT</h3>
-            <div class="institution">ICEBE&IT · Government Sadiq College Women University</div>
+            <div class="date">3 February 2026</div>
+            <h3>ICEBE&IT Conference</h3>
+            <div class="institution">
+              2nd International Conference on Emerging Trends in Business, Economics and IT
+            </div>
             <p>
-              Conference participation in an academic setting covering emerging trends
-              across business, economics, and information technology.
+              Took part in an academic conference covering emerging trends in
+              business, economics, and information technology.
             </p>
           </article>
         </div>
@@ -1354,7 +1503,7 @@
           </div>
           <div class="language-item">
             <h3>English</h3>
-            <p>Independent user · B2 (as listed in CV)</p>
+            <p>B2 · As listed in CV</p>
           </div>
         </div>
       </div>
@@ -1365,7 +1514,7 @@
       <div class="container reveal">
         <div class="section-heading">
           <div>
-            <div class="section-kicker">Areas I enjoy exploring</div>
+            <div class="section-kicker">Beyond the classroom</div>
             <h2>Interests</h2>
           </div>
         </div>
@@ -1383,27 +1532,16 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- CLOSING -->
     <section class="section" id="contact">
       <div class="container reveal">
-        <div class="panel contact-panel">
-          <div>
-            <div class="section-kicker">Contact</div>
-            <h2>Connect with <span class="gradient-text">Zoha</span></h2>
-            <p>
-              For academic discussions, research interests, or professional connections,
-              you can reach me through email or my professional profile.
-            </p>
-            <p style="margin-top:12px">
-              <a href="mailto:zoharashid94@gmail.com">zoharashid94@gmail.com</a>
-              &nbsp; · &nbsp; Bahawalpur, Pakistan
-            </p>
-          </div>
-
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:zoharashid94@gmail.com">Send an Email ↗</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          </div>
+        <div class="closing">
+          <div class="closing-line"></div>
+          <h2>Designed with curiosity and a passion for <span class="gradient-text">technology.</span></h2>
+          <p>
+            Exploring ideas, learning through experience, and building toward
+            a future in computer science and artificial intelligence.
+          </p>
         </div>
       </div>
     </section>
@@ -1412,11 +1550,6 @@
   <footer>
     <div class="container footer-inner">
       <p>© 2026 Zoha Rashid · Computer Science Portfolio</p>
-      <div class="footer-links">
-        <a href="#home">Back to top ↑</a>
-        <a href="mailto:zoharashid94@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
     </div>
   </footer>
 
@@ -1439,7 +1572,7 @@
       });
     });
 
-    // Smooth entrance animations as sections enter the screen
+    // Reveal sections when they enter the screen
     const revealElements = document.querySelectorAll(".reveal");
 
     if ("IntersectionObserver" in window) {
