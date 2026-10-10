@@ -39,9 +39,8 @@
     .animated-card { background: #121636; border: 1px solid #1e2554; padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     .animated-card:hover { transform: translateY(-5px) scale(1.01); border-color: #8b5cf6; box-shadow: 0 15px 35px rgba(139, 92, 246, 0.25); }
     
-    .tags-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .tech-tag { font-size: 0.8rem; background-color: #080914; color: #d8b4fe; border: 1px solid #2e1a47; padding: 0.35rem 0.8rem; border-radius: 10px; font-weight: 500; transition: all 0.2s; }
-    .tech-tag:hover { background-color: #8b5cf6; color: white; }
+    .skills-flex { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .skill-tag { font-size: 0.8rem; background-color: #080914; color: #d8b4fe; border: 1px solid #2e1a47; padding: 0.35rem 0.8rem; border-radius: 10px; font-weight: 500; transition: all 0.2s; }
     
     .cv-action-btn { display: block; text-align: center; padding: 0.7rem; background: linear-gradient(135deg, #8b5cf6, #2563eb); color: white; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 700; margin-top: 1.5rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2); }
     .cv-action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); }
@@ -51,11 +50,11 @@
     .metric-badge { font-size: 0.75rem; color: #c084fc; background: rgba(192, 132, 252, 0.1); border: 1px solid #6b21a8; padding: 3px 8px; border-radius: 6px; font-weight: 600; text-transform: uppercase; }
   </style>
 </head>
-<body class="cyber-canvas">
+<body class="cyber-neural-canvas">
 
   <div class="main-wrapper">
     
-    <!-- LEFT STICKY CONTROL SIDEBAR PANEL -->
+    <!-- LEFT SIDEBAR CONTROL PANEL -->
     <div class="sticky-bar">
       <aside class="sidebar">
         <div class="avatar-glow">ZR</div>
@@ -83,7 +82,7 @@
       </aside>
     </div>
 
-    <!-- RIGHT MAIN MASTER CONTENT DISPLAY -->
+    <!-- RIGHT MAIN DISPLAY AREA -->
     <main class="content-box">
       <header id="home" style="scroll-margin-top: 3rem;">
         <p style="font-size: 0.875rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin: 0 0 0.25rem 0;">Research Profile Initialization</p>
@@ -94,8 +93,8 @@
       </header>
 
       <!-- WORK EXPERIENCE -->
-      <section>
-        <h2 class="section-title" id="experience">Work Experience</h2>
+      <section id="experience" style="scroll-margin-top: 3rem;">
+        <h2 class="section-title">Work Experience</h2>
         <div class="animated-card">
           <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; align-items: center;">
             <h3 style="font-size: 1.1rem; font-weight: 700; color: #60a5fa; margin: 0;">Python Full-Stack Developer Intern</h3>
@@ -113,8 +112,8 @@
       </section>
 
       <!-- EDUCATION -->
-      <section>
-        <h2 class="section-title" id="education">Education Grid</h2>
+      <section id="education" style="scroll-margin-top: 3rem;">
+        <h2 class="section-title">Education Grid</h2>
         <div class="animated-card" style="border-left: 3px solid #8b5cf6;">
           <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
             <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Bachelor of Science in Computer Science (BSCS)</h3>
@@ -128,5 +127,9 @@
             <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Intermediate in Computer Science (ICS)</h3>
             <span class="time-stamp">2020 – 2022</span>
           </div>
+          <p style="font-size: 0.9rem; color: #9ca3af; margin: 0.25rem 0 0 0;">Moon Girls College, Bahawalpur</p>
+        </div>
+      </section>
+
 
 
