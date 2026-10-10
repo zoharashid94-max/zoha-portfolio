@@ -3,64 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zoha Rashid | Technical Research Portfolio</title>
+  <title>Zoha Rashid | Portfolio</title>
   <style>
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif;
-      background-color: #060814 !important; color: #e2e8f0; overflow-x: hidden;
+    body { margin: 0; padding: 0; font-family: system-ui, sans-serif; background-color: #060814 !important; color: #e2e8f0; overflow-x: hidden; }
+    @keyframes sGrid { 0% { background-position: 0% 0%; } 100% { background-position: 40px 40px; } }
+    .cyber-canvas {
+      background-image: linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px), radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 45%), radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 45%) !important;
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%; animation: sGrid 12s linear infinite;
     }
-    
-    /* SUBHAN HIGH-FIDELITY DEEP ROYAL VIOLET COMPUTER NEURAL GRID CANVAS */
-    @keyframes gridTravel { 0% { background-position: 0% 0%; } 100% { background-position: 40px 40px; } }
-    .cyber-neural-canvas {
-      background-image: 
-        linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 45%) !important;
-      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
-      animation: gridTravel 12s linear infinite;
-    }
-
     .main-wrapper { max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
     @media (min-width: 768px) { .main-wrapper { grid-template-columns: 290px 1fr; } .sticky-bar { position: sticky; top: 3rem; } }
-    
     .sidebar { background: #0c0e21; border: 1px solid #1e234a; padding: 2rem 1.5rem; border-radius: 24px; text-align: center; box-shadow: 0 4px 25px rgba(0,0,0,0.5); }
     .avatar-glow { width: 90px; height: 90px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); border-radius: 50%; margin: 0 auto 1.25rem auto; display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 800; color: white; box-shadow: 0 0 25px rgba(139, 92, 246, 0.35); }
-    
-    .menu-item { display: block; width: 100%; padding: 0.65rem 1rem; margin: 0.5rem 0; background: #121636; border: 1px solid #1e2554; color: #9ca3af; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 600; text-align: left; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-sizing: border-box; }
+    .menu-item { display: block; width: 100%; padding: 0.65rem 1rem; margin: 0.5rem 0; background: #121636; border: 1px solid #1e2554; color: #9ca3af; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 600; text-align: left; transition: all 0.2s ease; box-sizing: border-box; }
     .menu-item:hover { background: #1b1f4d; color: #c084fc; border-color: #8b5cf6; transform: translateX(5px); }
-    
     .content-box { background: #0c0e21; border: 1px solid #1e234a; padding: 2.5rem; border-radius: 28px; box-shadow: 0 4px 25px rgba(0,0,0,0.4); }
     .title-gradient { font-size: 2.85rem; font-weight: 800; background: linear-gradient(to right, #c084fc, #6366f1, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 0.5rem 0; letter-spacing: -0.04em; }
     .section-title { font-size: 1.35rem; font-weight: 700; color: #c084fc; border-bottom: 1px solid #1e234a; padding-bottom: 0.6rem; margin: 3.5rem 0 1.5rem 0; scroll-margin-top: 3rem; }
-    
-    .animated-card { background: #121636; border: 1px solid #1e2554; padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-    .animated-card:hover { transform: translateY(-5px) scale(1.01); border-color: #8b5cf6; box-shadow: 0 15px 35px rgba(139, 92, 246, 0.25); }
-    
+    .animated-card { background: #121636; border: 1px solid #1e2554; padding: 1.5rem; border-radius: 18px; margin-bottom: 1.25rem; transition: all 0.3s; }
+    .animated-card:hover { transform: translateY(-4px); border-color: #8b5cf6; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25); }
     .skills-flex { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
-    .skill-tag { font-size: 0.8rem; background-color: #080914; color: #d8b4fe; border: 1px solid #2e1a47; padding: 0.35rem 0.8rem; border-radius: 10px; font-weight: 500; transition: all 0.2s; }
-    
-    .cv-action-btn { display: block; text-align: center; padding: 0.7rem; background: linear-gradient(135deg, #8b5cf6, #2563eb); color: white; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 700; margin-top: 1.5rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2); }
-    .cv-action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); }
-    
-    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 36px; background: #121636; border: 1px solid #1e2554; border-radius: 8px; color: #9ca3af; text-decoration: none; transition: all 0.2s; font-size: 0.85rem; font-weight: bold; }
-    .icon-btn:hover { background: #1b1f4d; color: #c084fc; border-color: #8b5cf6; transform: scale(1.05); }
+    .tech-tag { font-size: 0.8rem; background-color: #080914; color: #d8b4fe; border: 1px solid #2e1a47; padding: 0.35rem 0.8rem; border-radius: 10px; font-weight: 500; }
+    .cv-action-btn { display: block; text-align: center; padding: 0.7rem; background: linear-gradient(135deg, #8b5cf6, #2563eb); color: white; border-radius: 12px; text-decoration: none; font-size: 0.875rem; font-weight: 700; margin-top: 1.5rem; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2); }
+    .cv-action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(139, 92, 246, 0.45); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 36px; background: #121636; border: 1px solid #1e2554; border-radius: 8px; color: #9ca3af; text-decoration: none; transition: 0.2s; font-size: 0.85rem; font-weight: bold; }
+    .icon-btn:hover { background: #1b1f4d; color: #c084fc; border-color: #8b5cf6; }
     .metric-badge { font-size: 0.75rem; color: #c084fc; background: rgba(192, 132, 252, 0.1); border: 1px solid #6b21a8; padding: 3px 8px; border-radius: 6px; font-weight: 600; text-transform: uppercase; }
   </style>
 </head>
-<body class="cyber-neural-canvas">
-
+<body class="cyber-canvas">
   <div class="main-wrapper">
-    
-    <!-- LEFT SIDEBAR CONTROL PANEL -->
     <div class="sticky-bar">
       <aside class="sidebar">
         <div class="avatar-glow">ZR</div>
         <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: #f8fafc;">Zoha Rashid</h2>
         <p style="font-size: 0.75rem; color: #a855f7; margin: 0.35rem 0 1.5rem 0; font-weight: 600;">● SYSTEM RUNNING</p>
-        
         <nav style="margin-bottom: 1.5rem;">
           <a href="#home" class="menu-item">👤 Overview Matrix</a>
           <a href="#experience" class="menu-item">💼 Work Experience</a>
@@ -69,67 +47,50 @@
           <a href="#skills" class="menu-item">🛠️ Skill Architecture</a>
           <a href="#credentials" class="menu-item">🌟 Certifications</a>
           <a href="#honors" class="menu-item">🏅 Honours & Awards</a>
-          <a href="#activities" class="menu-item">🎯 Activities & Co-Curricular</a>
+          <a href="#activities" class="menu-item">🎯 Co-Curricular</a>
         </nav>
-        
         <div style="display: flex; justify-content: center; gap: 0.5rem; border-top: 1px solid #1e234a; padding-top: 1rem;">
           <a href="https://linkedin.com" target="_blank" class="icon-btn">LN</a>
           <a href="https://github.com" target="_blank" class="icon-btn">GH</a>
           <a href="mailto:zoharashid94@gmail.com" class="icon-btn">✉️</a>
         </div>
-        
         <a href="CV.pdf" download="Zoha_Rashid_CV.pdf" class="cv-action-btn">📥 Download CV</a>
       </aside>
     </div>
-
-    <!-- RIGHT MAIN DISPLAY AREA -->
     <main class="content-box">
       <header id="home" style="scroll-margin-top: 3rem;">
         <p style="font-size: 0.875rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin: 0 0 0.25rem 0;">Research Profile Initialization</p>
         <h1 class="title-gradient">Zoha Rashid</h1>
-        <p style="font-size: 1.05rem; color: #9ca3af; font-weight: 500; line-height: 1.7; margin: 0 0 2rem 0;">
-          Computer Science graduate with a **CGPA of 3.55/4.00** and an academic focus in Artificial Intelligence, Deep Learning, and Computer Vision. Successfully completed a final-year pipeline classifying malignant patterns from raw MRI datasets. Gaining core experience seeking Master's-level study to strengthen research and technical skills.
-        </p>
+        <p style="font-size: 1.05rem; color: #9ca3af; font-weight: 500; line-height: 1.7; margin: 0 0 2rem 0;">Computer Science graduate with a **CGPA of 3.55/4.00** and academic interests in AI, Deep Learning, and Computer Vision. Completed an automated medical project on brain tumor classification from MRI images using deep learning models with Vision Transformer reaching **99.61% validation accuracy**.</p>
       </header>
-
-      <!-- WORK EXPERIENCE -->
       <section id="experience" style="scroll-margin-top: 3rem;">
         <h2 class="section-title">Work Experience</h2>
         <div class="animated-card">
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; align-items: center;">
-            <h3 style="font-size: 1.1rem; font-weight: 700; color: #60a5fa; margin: 0;">Python Full-Stack Developer Intern</h3>
-            <span class="time-stamp">09/2026 – 10/2026</span>
-          </div>
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; align-items: center;"><h3 style="font-size: 1.1rem; font-weight: 700; color: #60a5fa; margin: 0;">Python Full-Stack Developer Intern</h3><span style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">09/2026 – 10/2026</span></div>
           <p style="font-size: 0.9rem; color: #818cf8; margin: 0 0 1rem 0; font-weight: 600;">Barakah TechLabs – Pakistan</p>
           <ul style="font-size: 0.875rem; color: #9ca3af; padding-left: 1.25rem; line-height: 1.6; margin: 0; list-style-type: square;">
-            <li style="margin-bottom: 0.4rem;">Built a complete full-stack web application from scratch using Python and the Flask framework.</li>
-            <li style="margin-bottom: 0.4rem;">Integrated an SQLite3 database to dynamically log, store, and display client form entries.</li>
-            <li style="margin-bottom: 0.4rem;">Implemented secure user authentication, signup sessions, and login access controls using Flask-Login.</li>
-            <li style="margin-bottom: 0.4rem;">Engineered public REST API endpoints that query underlying database tables to return clean JSON arrays.</li>
+            <li>Built a complete full-stack web application from scratch using Python and the Flask framework.</li>
+            <li>Integrated an SQLite3 database to dynamically log, store, and display client form entries.</li>
+            <li>Implemented secure user authentication, signup sessions, and login access controls using Flask-Login.</li>
+            <li>Engineered public REST API endpoints that query underlying database tables to return clean JSON arrays.</li>
             <li>Utilized modular Jinja2 template inheritance for UI architecture and managed code deployment via GitHub.</li>
           </ul>
         </div>
       </section>
-
-      <!-- EDUCATION -->
       <section id="education" style="scroll-margin-top: 3rem;">
         <h2 class="section-title">Education Grid</h2>
         <div class="animated-card" style="border-left: 3px solid #8b5cf6;">
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Bachelor of Science in Computer Science (BSCS)</h3>
-            <span class="time-stamp">2022 – 2026</span>
-          </div>
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;"><h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Bachelor of Science in Computer Science (BSCS)</h3><span style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">2022 – 2026</span></div>
           <p style="font-size: 0.9rem; color: #818cf8; margin: 0.25rem 0 0.5rem 0;">Govt. Sadiq College Women University, Bahawalpur</p>
           <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;"><span class="metric-badge">CGPA: 3.55 / 4.00</span></div>
         </div>
         <div class="animated-card" style="border-left: 2px solid #1e2554;">
-          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Intermediate in Computer Science (ICS)</h3>
-            <span class="time-stamp">2020 – 2022</span>
-          </div>
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;"><h3 style="font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin: 0;">Intermediate in Computer Science (ICS)</h3><span style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">2020 – 2022</span></div>
           <p style="font-size: 0.9rem; color: #9ca3af; margin: 0.25rem 0 0 0;">Moon Girls College, Bahawalpur</p>
         </div>
       </section>
-
-
+      <section id="projects" style="scroll-margin-top: 3rem;">
+        <h2 class="section-title">Technical Projects Matrix</h2>
+        <div class="animated-card">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; margin-bottom: 0.5rem;"><h3 style="font-size: 1.1rem; font-weight: 700; color: #f8fafc; margin:0;">Brain Tumor Identification Based on MRI Images Using Deep Learning</h3><span style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">2025 – 2026</span></div>
 
