@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -341,9 +341,7 @@
       border-radius: 50%;
     }
 
-    .orbit::before {
-      inset: -19px;
-    }
+    .orbit::before { inset: -19px; }
 
     .orbit::after {
       inset: 17px;
@@ -465,9 +463,7 @@
       transition: left .7s ease;
     }
 
-    .panel:hover::before {
-      left: 140%;
-    }
+    .panel:hover::before { left: 140%; }
 
     .panel:hover {
       border-color: rgba(101, 213, 255, .34);
@@ -488,9 +484,7 @@
       line-height: 2;
     }
 
-    .about-copy p + p {
-      margin-top: 14px;
-    }
+    .about-copy p + p { margin-top: 14px; }
 
     .quick-facts {
       display: grid;
@@ -683,9 +677,7 @@
       margin-bottom: 15px;
     }
 
-    .project-card .details {
-      margin-bottom: 18px;
-    }
+    .project-card .details { margin-bottom: 18px; }
 
     .project-card .btn {
       align-self: flex-start;
@@ -730,9 +722,7 @@
       margin-bottom: 15px;
     }
 
-    .skill-group .tags {
-      margin-bottom: 0;
-    }
+    .skill-group .tags { margin-bottom: 0; }
 
     /* CERTIFICATES */
 
@@ -942,6 +932,14 @@
       box-shadow: 0 0 20px rgba(167, 139, 250, .4);
     }
 
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 27px;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 25px 0;
@@ -1054,9 +1052,7 @@
         font-size: 12px;
       }
 
-      .nav-links a::after {
-        display: none;
-      }
+      .nav-links a::after { display: none; }
 
       .nav-links a:hover {
         background: rgba(101, 213, 255, .07);
@@ -1688,6 +1684,22 @@
             Exploring ideas, learning through experience, and building toward
             a future in computer science and artificial intelligence.
           </p>
+
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:zoharashid94@gmail.com">
+              Email Me ↗
+            </a>
+            <a class="btn btn-secondary"
+               href="https://www.linkedin.com/in/zoharashid9/"
+               target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+            <a class="btn btn-secondary"
+               href="https://github.com/zoharashid94-max"
+               target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1710,6 +1722,7 @@
       menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
+    // Close the mobile menu after selecting any navigation link
     navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
@@ -1738,3 +1751,4 @@
   </script>
 </body>
 </html>
+```
