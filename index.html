@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -621,6 +622,73 @@
       margin-bottom: 4px;
     }
 
+    /* INTERNSHIP VIDEO - ADDED */
+
+    .internship-video {
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-heading {
+      margin-bottom: 17px;
+    }
+
+    .video-label {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      margin-bottom: 9px;
+    }
+
+    .video-heading h3 {
+      font-size: clamp(18px, 3vw, 23px);
+      margin-bottom: 8px;
+    }
+
+    .video-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    .demo-video {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #050711;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+    }
+
+    .video-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .video-footer a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .video-footer a:hover {
+      color: var(--cyan);
+    }
+
     /* PROJECTS */
 
     .project-grid {
@@ -1058,9 +1126,7 @@
         font-size: 12px;
       }
 
-      .nav-links a::after {
-        display: none;
-      }
+      .nav-links a::after { display: none; }
 
       .nav-links a:hover {
         background: rgba(101, 213, 255, .07);
@@ -1111,6 +1177,16 @@
       .language-list { grid-template-columns: 1fr; }
       .closing { padding: 45px 20px; }
       footer { margin-top: 45px; }
+
+      .internship-video {
+        margin-top: 22px;
+        padding-top: 20px;
+      }
+
+      .video-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
 
     @media (max-width: 380px) {
@@ -1191,10 +1267,8 @@
         <div class="social-links">
           <a href="https://www.linkedin.com/in/zoharashid9/"
              target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-
           <a href="https://github.com/zoharashid94-max"
              target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
           <a href="mailto:zoharashid94@gmail.com">Email ↗</a>
         </div>
       </div>
@@ -1319,7 +1393,7 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
+    <!-- EXPERIENCE: VIDEO ADDED -->
     <section class="section" id="experience">
       <div class="container reveal">
         <div class="section-heading">
@@ -1343,8 +1417,46 @@
           </ul>
 
           <div class="tags" style="margin-top:18px">
-            <span>Python</span><span>Flask</span><span>SQLite3</span>
-            <span>Flask-Login</span><span>REST API</span><span>Jinja2</span><span>GitHub</span>
+            <span>Python</span>
+            <span>Flask</span>
+            <span>SQLite3</span>
+            <span>Flask-Login</span>
+            <span>REST API</span>
+            <span>Jinja2</span>
+            <span>GitHub</span>
+          </div>
+
+          <!-- INTERNSHIP WEBSITE DEMO VIDEO -->
+          <div class="internship-video">
+            <div class="video-heading">
+              <span class="video-label">PROJECT DEMONSTRATION</span>
+              <h3>Barakah Internship Website Demo</h3>
+              <p>Watch a demonstration of the internship website and its features.</p>
+            </div>
+
+            <video
+              class="demo-video"
+              controls
+              preload="metadata"
+              playsinline
+              aria-label="Barakah Internship Website Demo">
+
+              <source
+                src="https://raw.githubusercontent.com/zoharashid94-max/html-starter/main/Barakah%20Internship%20Website%20Demo.mp4"
+                type="video/mp4">
+
+              Your browser does not support HTML video.
+            </video>
+
+            <div class="video-footer">
+              <span>▶ Website walkthrough</span>
+              <a
+                href="https://github.com/zoharashid94-max/html-starter/blob/main/Barakah%20Internship%20Website%20Demo.mp4"
+                target="_blank"
+                rel="noopener noreferrer">
+                View video on GitHub ↗
+              </a>
+            </div>
           </div>
         </article>
       </div>
@@ -1386,8 +1498,12 @@
             </ul>
 
             <div class="tags">
-              <span>Python</span><span>Deep Learning</span><span>ViT</span>
-              <span>Computer Vision</span><span>MRI Analysis</span><span>Jupyter Notebook</span>
+              <span>Python</span>
+              <span>Deep Learning</span>
+              <span>ViT</span>
+              <span>Computer Vision</span>
+              <span>MRI Analysis</span>
+              <span>Jupyter Notebook</span>
             </div>
 
             <a class="btn btn-secondary"
@@ -1417,7 +1533,10 @@
             </ul>
 
             <div class="tags">
-              <span>Java</span><span>Android Studio</span><span>XML</span><span>UI Design</span>
+              <span>Java</span>
+              <span>Android Studio</span>
+              <span>XML</span>
+              <span>UI Design</span>
             </div>
 
             <a class="btn btn-secondary"
@@ -1767,4 +1886,3 @@
   </script>
 </body>
 </html>
-
