@@ -622,71 +622,35 @@
       margin-bottom: 4px;
     }
 
-    /* INTERNSHIP VIDEO - ADDED */
+    /* EXPERIENCE VIDEO */
 
-    .internship-video {
-      margin-top: 30px;
-      padding-top: 25px;
-      border-top: 1px solid var(--border);
+    .experience-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .experience-details {
+      min-width: 0;
+    }
+
+    .experience-video {
+      width: 100%;
+      min-width: 0;
       position: relative;
       z-index: 1;
-    }
-
-    .video-heading {
-      margin-bottom: 17px;
-    }
-
-    .video-label {
-      display: inline-block;
-      color: var(--cyan);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      margin-bottom: 9px;
-    }
-
-    .video-heading h3 {
-      font-size: clamp(18px, 3vw, 23px);
-      margin-bottom: 8px;
-    }
-
-    .video-heading p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-      margin-bottom: 0;
     }
 
     .demo-video {
       display: block;
       width: 100%;
-      max-height: 540px;
       aspect-ratio: 16 / 9;
       object-fit: contain;
       background: #050711;
       border: 1px solid var(--border);
       border-radius: 14px;
       box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
-    }
-
-    .video-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 13px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .video-footer a {
-      color: var(--blue);
-      font-weight: 600;
-    }
-
-    .video-footer a:hover {
-      color: var(--cyan);
     }
 
     /* PROJECTS */
@@ -1178,14 +1142,9 @@
       .closing { padding: 45px 20px; }
       footer { margin-top: 45px; }
 
-      .internship-video {
-        margin-top: 22px;
-        padding-top: 20px;
-      }
-
-      .video-footer {
-        align-items: flex-start;
-        flex-direction: column;
+      .experience-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
       }
     }
 
@@ -1393,7 +1352,7 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE: VIDEO ADDED -->
+    <!-- EXPERIENCE -->
     <section class="section" id="experience">
       <div class="container reveal">
         <div class="section-heading">
@@ -1404,59 +1363,46 @@
         </div>
 
         <article class="panel experience-card">
-          <div class="date">September 2026 — October 2026</div>
-          <h3>Python Full-Stack Developer Intern</h3>
-          <div class="institution">Barakah TechLabs · Pakistan</div>
+          <div class="experience-layout">
 
-          <ul class="details">
-            <li>Built a full-stack web application using Python and Flask.</li>
-            <li>Integrated an SQLite3 database to store and display form submissions.</li>
-            <li>Implemented signup, login sessions, and access controls using Flask-Login.</li>
-            <li>Developed REST API endpoints to return database records as JSON.</li>
-            <li>Used Jinja2 template inheritance and GitHub for code management.</li>
-          </ul>
+            <div class="experience-details">
+              <div class="date">September 2026 — October 2026</div>
+              <h3>Python Full-Stack Developer Intern</h3>
+              <div class="institution">Barakah TechLabs · Pakistan</div>
 
-          <div class="tags" style="margin-top:18px">
-            <span>Python</span>
-            <span>Flask</span>
-            <span>SQLite3</span>
-            <span>Flask-Login</span>
-            <span>REST API</span>
-            <span>Jinja2</span>
-            <span>GitHub</span>
-          </div>
+              <ul class="details">
+                <li>Built a full-stack web application using Python and Flask.</li>
+                <li>Integrated an SQLite3 database to store and display form submissions.</li>
+                <li>Implemented signup, login sessions, and access controls using Flask-Login.</li>
+                <li>Developed REST API endpoints to return database records as JSON.</li>
+                <li>Used Jinja2 template inheritance and GitHub for code management.</li>
+              </ul>
 
-          <!-- INTERNSHIP WEBSITE DEMO VIDEO -->
-          <div class="internship-video">
-            <div class="video-heading">
-              <span class="video-label">PROJECT DEMONSTRATION</span>
-              <h3>Barakah Internship Website Demo</h3>
-              <p>Watch a demonstration of the internship website and its features.</p>
+              <div class="tags" style="margin-top:18px">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>SQLite3</span>
+                <span>Flask-Login</span>
+                <span>REST API</span>
+                <span>Jinja2</span>
+                <span>GitHub</span>
+              </div>
             </div>
 
-            <video
-              class="demo-video"
-              controls
-              preload="metadata"
-              playsinline
-              aria-label="Barakah Internship Website Demo">
-
-              <source
-                src="https://raw.githubusercontent.com/zoharashid94-max/html-starter/main/Barakah%20Internship%20Website%20Demo.mp4"
-                type="video/mp4">
-
-              Your browser does not support HTML video.
-            </video>
-
-            <div class="video-footer">
-              <span>▶ Website walkthrough</span>
-              <a
-                href="https://github.com/zoharashid94-max/html-starter/blob/main/Barakah%20Internship%20Website%20Demo.mp4"
-                target="_blank"
-                rel="noopener noreferrer">
-                View video on GitHub ↗
-              </a>
+            <div class="experience-video">
+              <video
+                class="demo-video"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Internship website demo video">
+                <source
+                  src="https://raw.githubusercontent.com/zoharashid94-max/barakah-flask-tasks/main/Barakah%20Internship%20Website%20Demo.mp4"
+                  type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
             </div>
+
           </div>
         </article>
       </div>
