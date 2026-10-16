@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -722,6 +723,17 @@
       margin-top: auto;
     }
 
+    .project-demo-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #050711;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 0 0 20px;
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -1188,7 +1200,6 @@
         <a href="#certifications">Certifications</a>
         <a href="#recognition">Awards</a>
         <a href="#volunteering">Volunteering</a>
-        <a href="#activities">Activities</a>
         <a href="#languages">Languages</a>
         <a href="#interests">Interests</a>
         <a href="#contact">Contact</a>
@@ -1491,6 +1502,57 @@
               View Project Code ↗
             </a>
           </article>
+
+          <article class="panel project-card">
+            <div class="project-top">
+              <div class="project-symbol">✚</div>
+              <span class="pill">Web Development Project · 2026</span>
+            </div>
+
+            <h3>MediBook Smart Healthcare Appointment System</h3>
+
+            <p>
+              A healthcare appointment management website designed to help users
+              explore doctors, create an account, and manage their appointments
+              through a clear and user-friendly interface.
+            </p>
+
+            <ul class="details">
+              <li>Implemented user signup, login, and logout functionality.</li>
+              <li>Displayed doctor information to help users choose a specialist.</li>
+              <li>Added appointment booking with doctor availability checks.</li>
+              <li>Prevented duplicate active bookings and supported appointment cancellation.</li>
+              <li>Used SQLite for data storage and Flask-Login for user authentication.</li>
+            </ul>
+
+            <div class="tags">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>SQLite</span>
+              <span>Flask-Login</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>Jinja2</span>
+            </div>
+
+            <video
+              class="project-demo-video"
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="MediBook healthcare appointment system demo">
+              <source
+                src="https://raw.githubusercontent.com/zoharashid94-max/MediBook-Smart-Healthcare-Appointment-System/main/MediBook%20Demo%20Video.mp4"
+                type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+
+            <a class="btn btn-secondary"
+               href="https://github.com/zoharashid94-max/MediBook-Smart-Healthcare-Appointment-System"
+               target="_blank" rel="noopener noreferrer">
+              View Project Code ↗
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -1643,7 +1705,7 @@
         <div class="section-heading">
           <div>
             <div class="section-kicker">Community involvement</div>
-            <h2>Volunteering</h2>
+            <h2>Volunteering & Activities</h2>
           </div>
         </div>
 
@@ -1677,21 +1739,7 @@
               connections for research presentations.
             </p>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ACTIVITIES -->
-    <section class="section" id="activities">
-      <div class="container reveal">
-        <div class="section-heading">
-          <div>
-            <div class="section-kicker">Academic & community engagement</div>
-            <h2>Activities & Engagement</h2>
-          </div>
-        </div>
-
-        <div class="activity-grid">
           <article class="panel activity-card">
             <div class="activity-icon">🌱</div>
             <div class="date">16 September 2024</div>
@@ -1719,7 +1767,7 @@
       </div>
     </section>
 
-        <!-- LANGUAGES -->
+    <!-- LANGUAGES -->
     <section class="section" id="languages">
       <div class="container reveal">
         <div class="section-heading">
