@@ -483,19 +483,111 @@
     }
     .tags span:hover { color: var(--blue); border-color: rgba(101, 213, 255, .4); background: rgba(101, 213, 255, .06); transform: translateY(-2px); }
 
-    /* SKILLS — compact proficiency cards with circular indicators */
-    .skills-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-    .skill-group { padding:25px; }
-    .skill-group h3 { display:flex; align-items:center; gap:11px; font-size:15px; margin-bottom:20px; }
-    .skill-icon { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:12px; color:var(--blue); background:linear-gradient(145deg,rgba(167,139,250,.18),rgba(101,213,255,.08)); border:1px solid var(--border); font-size:16px; }
-    .skill-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .skill-item { min-width:0; display:flex; align-items:center; justify-content:space-between; gap:9px; padding:11px 10px 11px 12px; border:1px solid rgba(157,173,230,.13); border-radius:13px; background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); transition:transform .25s ease,border-color .25s ease,background .25s ease; }
-    .skill-item:hover { transform:translateY(-3px); border-color:rgba(101,213,255,.4); background:linear-gradient(135deg,rgba(167,139,250,.09),rgba(101,213,255,.045)); }
-    .skill-name { font-size:10px; line-height:1.45; color:#e4e8fa; overflow-wrap:anywhere; }
-    .skill-ring { --level:70; width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; position:relative; border-radius:50%; background:conic-gradient(from -90deg,#a78bfa 0%,#65d5ff calc(var(--level)*1%),rgba(157,173,230,.15) calc(var(--level)*1%),rgba(157,173,230,.15) 100%); }
-    .skill-ring::before { content:""; position:absolute; inset:4px; border-radius:50%; background:#10162b; border:1px solid rgba(255,255,255,.035); }
-    .skill-ring span { position:relative; z-index:1; color:#e9edff; font-size:8px; font-weight:700; }
-    .skills-footnote { color:var(--muted); font-size:10px; margin-top:16px; }
+    /* SKILLS — compact cards styled to match Subhan's technical-skills presentation */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-group {
+      padding: 20px 18px;
+      border-radius: 18px;
+    }
+
+    .skill-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      white-space: nowrap;
+    }
+
+    .skill-icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--blue);
+      background: linear-gradient(145deg, rgba(167,139,250,.18), rgba(101,213,255,.08));
+      border: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .skill-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .skill-item {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 10px 11px;
+      border: 1px solid rgba(157,173,230,.13);
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(101,213,255,.4);
+      background: linear-gradient(135deg, rgba(167,139,250,.09), rgba(101,213,255,.045));
+    }
+
+    .skill-item::before {
+      content: attr(data-icon);
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(167,139,250,.09);
+      border: 1px solid rgba(176,164,255,.13);
+      font-size: 16px;
+    }
+
+    .skill-name {
+      min-width: 0;
+      font-size: 10px;
+      line-height: 1.35;
+      color: #e4e8fa;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .skill-percent {
+      color: var(--blue);
+      font-size: 9px;
+      font-weight: 700;
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .skill-progress {
+      grid-column: 2 / 4;
+      width: 100%;
+      height: 4px;
+      margin-top: -2px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(157,173,230,.14);
+    }
+
+    .skill-progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--gradient);
+      transform-origin: left center;
+      animation: growBar .8s ease both;
+    }
 
     /* CERTIFICATIONS */
     .certificate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -564,6 +656,7 @@
     }
 
     @media (max-width: 920px) {
+      .skills-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .nav { flex-wrap: wrap; justify-content: space-between; }
       .brand { margin-right: auto; }
       .nav-links { max-width: 78%; }
@@ -1063,56 +1156,24 @@
       <div class="container reveal">
         <div class="section-heading">
           <div><div class="section-kicker">Technical toolkit</div><h2>Skills & Technologies</h2></div>
-          <p class="section-note">A snapshot of the tools and areas I have worked with through projects and learning.</p>
+          <p class="section-note">Core skills developed through my academic projects, research, and technical practice.</p>
         </div>
+
         <div class="skills-layout">
-          <article class="panel skill-group">
-            <h3><span class="skill-icon">⌘</span>Programming & Databases</h3>
-            <div class="skill-list">
-              <div class="skill-item"><span class="skill-name">Python</span><span class="skill-ring" style="--level:85"><span>85%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Java</span><span class="skill-ring" style="--level:75"><span>75%</span></span></div>
-              <div class="skill-item"><span class="skill-name">SQL</span><span class="skill-ring" style="--level:70"><span>70%</span></span></div>
-              <div class="skill-item"><span class="skill-name">SQLite3</span><span class="skill-ring" style="--level:78"><span>78%</span></span></div>
-              <div class="skill-item"><span class="skill-name">XML</span><span class="skill-ring" style="--level:72"><span>72%</span></span></div>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3><span class="skill-icon">✧</span>AI & Research Areas</h3>
-            <div class="skill-list">
-              <div class="skill-item"><span class="skill-name">Artificial Intelligence</span><span class="skill-ring" style="--level:72"><span>72%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Machine Learning</span><span class="skill-ring" style="--level:72"><span>72%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Deep Learning</span><span class="skill-ring" style="--level:78"><span>78%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Computer Vision</span><span class="skill-ring" style="--level:78"><span>78%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Medical Image Analysis</span><span class="skill-ring" style="--level:80"><span>80%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Data Science</span><span class="skill-ring" style="--level:75"><span>75%</span></span></div>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3><span class="skill-icon">⚙</span>Tools & Frameworks</h3>
-            <div class="skill-list">
-              <div class="skill-item"><span class="skill-name">Jupyter Notebook</span><span class="skill-ring" style="--level:82"><span>82%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Anaconda</span><span class="skill-ring" style="--level:75"><span>75%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Flask</span><span class="skill-ring" style="--level:78"><span>78%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Jinja2</span><span class="skill-ring" style="--level:72"><span>72%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Flask-Login</span><span class="skill-ring" style="--level:72"><span>72%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Android Studio</span><span class="skill-ring" style="--level:75"><span>75%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Git</span><span class="skill-ring" style="--level:70"><span>70%</span></span></div>
-              <div class="skill-item"><span class="skill-name">GitHub</span><span class="skill-ring" style="--level:78"><span>78%</span></span></div>
-            </div>
-          </article>
-          <article class="panel skill-group">
-            <h3><span class="skill-icon">✦</span>Productivity & Professional Skills</h3>
-            <div class="skill-list">
-              <div class="skill-item"><span class="skill-name">Microsoft Word</span><span class="skill-ring" style="--level:85"><span>85%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Microsoft PowerPoint</span><span class="skill-ring" style="--level:85"><span>85%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Microsoft Excel</span><span class="skill-ring" style="--level:75"><span>75%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Analytical Thinking</span><span class="skill-ring" style="--level:80"><span>80%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Problem Solving</span><span class="skill-ring" style="--level:82"><span>82%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Research</span><span class="skill-ring" style="--level:80"><span>80%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Collaboration</span><span class="skill-ring" style="--level:78"><span>78%</span></span></div>
-              <div class="skill-item"><span class="skill-name">Project Planning</span><span class="skill-ring" style="--level:72"><span>72%</span></span></div>
-            </div>
-          </article>
+          <div class="skill-item" data-icon="🐍"><span class="skill-name">Python</span><span class="skill-percent">85%</span><div class="skill-progress"><span style="width:85%"></span></div></div>
+          <div class="skill-item" data-icon="⚙️"><span class="skill-name">C/C++</span><span class="skill-percent">70%</span><div class="skill-progress"><span style="width:70%"></span></div></div>
+          <div class="skill-item" data-icon="☕"><span class="skill-name">Java</span><span class="skill-percent">75%</span><div class="skill-progress"><span style="width:75%"></span></div></div>
+          <div class="skill-item" data-icon="🌐"><span class="skill-name">HTML/CSS</span><span class="skill-percent">80%</span><div class="skill-progress"><span style="width:80%"></span></div></div>
+          <div class="skill-item" data-icon="🤖"><span class="skill-name">Machine Learning</span><span class="skill-percent">72%</span><div class="skill-progress"><span style="width:72%"></span></div></div>
+          <div class="skill-item" data-icon="🧠"><span class="skill-name">Deep Learning</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
+          <div class="skill-item" data-icon="👁️"><span class="skill-name">Computer Vision</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
+          <div class="skill-item" data-icon="🩻"><span class="skill-name">Medical Image Analysis</span><span class="skill-percent">80%</span><div class="skill-progress"><span style="width:80%"></span></div></div>
+          <div class="skill-item" data-icon="🔎"><span class="skill-name">Vision Transformers</span><span class="skill-percent">75%</span><div class="skill-progress"><span style="width:75%"></span></div></div>
+          <div class="skill-item" data-icon="🧪"><span class="skill-name">CNN Architectures</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
+          <div class="skill-item" data-icon="📓"><span class="skill-name">Jupyter Notebook</span><span class="skill-percent">82%</span><div class="skill-progress"><span style="width:82%"></span></div></div>
+          <div class="skill-item" data-icon="🌐"><span class="skill-name">Flask</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
+          <div class="skill-item" data-icon="🔀"><span class="skill-name">Git</span><span class="skill-percent">70%</span><div class="skill-progress"><span style="width:70%"></span></div></div>
+          <div class="skill-item" data-icon="🐙"><span class="skill-name">GitHub</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
         </div>
       </div>
     </section>
