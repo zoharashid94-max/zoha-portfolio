@@ -388,29 +388,31 @@
       transform: translateY(-4px);
     }
 
-    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; }
-    .about-copy { color: var(--muted); font-size: 13px; line-height: 2; }
-    .about-copy p + p { margin-top: 14px; }
-    .quick-facts { display: grid; gap: 12px; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(245px, .75fr); gap: 18px; align-items: stretch; }
+    .about-copy { color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .about-copy p + p { margin-top: 11px; }
+    .quick-facts { display: grid; grid-template-rows: auto; gap: 10px; align-content: start; }
 
     .fact {
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      padding: 14px;
+      padding: 13px 14px;
+      min-height: 0;
       border: 1px solid var(--border);
       border-radius: 13px;
       background: rgba(255, 255, 255, .018);
       transition: border-color .25s ease, transform .25s ease;
     }
     .fact:hover { border-color: rgba(101, 213, 255, .35); transform: translateX(4px); }
-    .fact-icon { color: var(--blue); font-size: 18px; }
-    .fact strong { display: block; font-size: 12px; margin-bottom: 3px; }
-    .fact span:last-child { color: var(--muted); font-size: 11px; }
+    .fact-icon { color: var(--blue); font-size: 17px; line-height: 1.35; flex: 0 0 18px; }
+    .fact strong { display: block; font-size: 11px; line-height: 1.4; margin-bottom: 4px; }
+    .fact span:last-child { color: var(--muted); font-size: 11px; line-height: 1.55; display: block; overflow-wrap: anywhere; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 22px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
     .stat {
-      padding: 22px;
+      padding: 13px 10px;
+      min-width: 0;
       text-align: center;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -421,7 +423,9 @@
     .stat strong {
       display: block;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 26px;
+      font-size: clamp(17px, 1.5vw, 21px);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
       background: var(--gradient);
       color: transparent;
       background-clip: text;
@@ -469,7 +473,8 @@
     }
     .project-card:hover .project-symbol { transform: rotate(-7deg) scale(1.06); }
     .pill { border: 1px solid rgba(101, 213, 255, .25); background: rgba(101, 213, 255, .07); color: var(--blue); border-radius: 50px; padding: 5px 10px; font-size: 9px; white-space: nowrap; }
-    .project-card h3 { font-size: 20px; margin-bottom: 13px; }
+    .project-card h3 { font-size: 20px; line-height: 1.3; margin-bottom: 5px; }
+    .project-card .project-subtitle { color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: .15px; line-height: 1.5; margin: 0 0 13px; }
     .project-card p { color: var(--muted); font-size: 12px; line-height: 1.9; margin-bottom: 15px; }
     .project-card .details { margin-bottom: 18px; }
     .project-card .btn { align-self: flex-start; margin-top: auto; }
@@ -614,6 +619,32 @@
     .activity-card h3 { font-size: 17px; margin: 12px 0 8px; }
     .activity-card p { color: var(--muted); font-size: 12px; line-height: 1.9; }
 
+
+    /* EXPANDABLE VOLUNTEERING CARDS */
+    .volunteer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; grid-auto-rows: 1fr; }
+    .volunteer-card { height: 100%; min-width: 0; padding: 22px; display: flex; flex-direction: column; }
+    .volunteer-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 13px; align-items: start; cursor: pointer; list-style: none; flex: 1; }
+    .volunteer-summary::-webkit-details-marker { display: none; }
+    .volunteer-summary::marker { content: ""; }
+    .volunteer-symbol { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 14px; }
+    .volunteer-heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .volunteer-code { color: #c5b7ff; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+    .volunteer-title { font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--text); min-height: 42px; }
+    .volunteer-role { color: #d4d0f5; font-size: 12px; line-height: 1.55; font-weight: 600; }
+    .volunteer-summary .institution { font-size: 10px; line-height: 1.7; }
+    .expand-label { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: 7px; padding-top: 13px; border-top: 1px solid var(--border); color: #b9a6ff; font-size: 11px; font-weight: 600; align-self: stretch; }
+    .volunteer-content { flex: 1; }
+    @media (max-width: 900px) { .volunteer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; } }
+    @media (max-width: 620px) { .volunteer-grid { grid-template-columns: minmax(0, 1fr); } .volunteer-card { height: auto; } }
+    .expand-arrow { display: inline-block; font-size: 17px; transition: transform .25s ease; }
+    .volunteer-card[open] .expand-arrow { transform: rotate(180deg); }
+    .volunteer-content { margin-top: 18px; padding-top: 17px; border-top: 1px solid rgba(176,164,255,.12); }
+    .volunteer-content p { color: var(--muted); font-size: 12px; line-height: 1.9; margin: 10px 0 17px; }
+    .volunteer-content h4 { font-size: 11px; margin: 15px 0 8px; color: #dcd7ff; }
+    .volunteer-content .details { padding-left: 2px; }
+    .volunteer-content .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .volunteer-content .tags span { border: 1px solid rgba(176,164,255,.17); background: rgba(167,139,250,.07); border-radius: 8px; padding: 6px 8px; color: #dce2f7; font-size: 10px; }
+
     /* LANGUAGES & INTERESTS */
     .language-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .language-item { padding: 19px; border: 1px solid var(--border); border-radius: 13px; background: rgba(255, 255, 255, .02); transition: transform .25s ease, border-color .25s ease; }
@@ -686,11 +717,14 @@
       .section { padding: 58px 0; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
       .about-grid, .project-grid, .skills-layout, .certificate-grid, .activity-grid { grid-template-columns: 1fr; }
+      .quick-facts { grid-template-rows: auto; gap: 9px; }
+      .fact { min-height: 0; }
+      .volunteer-grid { grid-template-columns: 1fr; }
       .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stats-grid { gap: 8px; }
-      .stat { padding: 14px 6px; }
-      .stat strong { font-size: 19px; }
-      .stat span { font-size: 9px; }
+      .stat { padding: 12px 5px; }
+      .stat strong { font-size: 17px; }
+      .stat span { font-size: 9px; line-height: 1.4; }
       .panel { padding: 20px; }
       .skill-group { padding: 20px; }
       .award-card { grid-template-columns: 1fr; padding: 22px; }
@@ -884,6 +918,19 @@
       .skill-item { padding: 11px 5px; }
     }
 
+
+    /* Keep each volunteering card independent when another card is expanded. */
+    .volunteer-grid { align-items: start !important; grid-auto-rows: auto !important; }
+    .volunteer-card { height: auto !important; align-self: start !important; min-height: 0; }
+    .volunteer-summary { flex: none !important; min-height: 190px; box-sizing: border-box; }
+    .volunteer-card[open] .volunteer-summary { min-height: 190px; }
+    @media (max-width: 900px) {
+      .volunteer-summary, .volunteer-card[open] .volunteer-summary { min-height: 180px; }
+    }
+    @media (max-width: 620px) {
+      .volunteer-summary, .volunteer-card[open] .volunteer-summary { min-height: 0; }
+    }
+
 </style>
 </head>
 
@@ -902,8 +949,6 @@
         <a href="#recognition">Awards</a>
         <a href="#volunteering">Volunteering</a>
         <a href="#activities">Activities</a>
-        <a href="#languages">Languages</a>
-        <a href="#interests">Interests</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -913,16 +958,11 @@
     <!-- HERO -->
     <section class="container hero" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span>Computer Science · AI & Deep Learning</div>
+        <div class="eyebrow"><span class="status-dot"></span>Artificial Intelligence · Deep Learning</div>
         <h1>Hi, I'm <span class="gradient-text">Zoha Rashid</span></h1>
-        <h2>Computer Science Graduate | Exploring AI & Computer Vision</h2>
+        <h2>BSCS Graduate · Aspiring AI Researcher</h2>
         <p class="hero-description">
-          A Computer Science graduate with a CGPA of 3.55/4.00 and an interest
-          in Artificial Intelligence, Deep Learning, and Computer Vision.
-          My final-year project explored brain tumor classification from MRI
-          images, with Vision Transformer achieving 99.61% reported validation
-          accuracy. I am interested in advancing my knowledge through further
-          study, research, and practical technical work.
+          I’m a Computer Science graduate who enjoys turning technical ideas into practical solutions. I’m looking to grow through advanced study and research while continuing to develop my problem-solving skills.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">Explore My Projects ↗</a>
@@ -949,14 +989,13 @@
     <section class="section" id="about">
       <div class="container reveal">
         <div class="section-heading">
-          <div><div class="section-kicker">A little about me</div><h2>My journey in <span class="gradient-text">computing</span></h2></div>
-          <p class="section-note">Technology, problem-solving, and an interest in AI research.</p>
+          <div><div class="section-kicker">My background</div><h2><span class="gradient-text">From Learning to Building</span></h2></div>
         </div>
         <div class="about-grid">
           <div class="panel about-copy">
-            <p>I completed my BS in Computer Science at Government Sadiq College Women University, Bahawalpur. During my studies, I worked on projects involving deep learning for MRI image classification and Android application development.</p>
-            <p>My technical interests include machine learning, medical image analysis, computer vision, and Python-based application development. I enjoy learning new technologies and applying computing concepts to practical problems.</p>
-            <p>I look forward to developing my technical and research skills through advanced study and opportunities to work on meaningful projects.</p>
+            <p>I completed my Bachelor of Science in Computer Science at Government Sadiq College Women University, Bahawalpur, where I built a foundation in programming, software development, and intelligent systems.</p>
+            <p>My final-year project focused on brain tumour classification using MRI images and explored several deep learning architectures, including Vision Transformer. I also developed AgriVision AI for plant leaf disease detection and built applications using Python, Flask, Java, and Android Studio.</p>
+            <p>These projects helped me connect academic concepts with practical implementation and strengthened my interest in research. I now hope to deepen my technical knowledge, learn rigorous research methods, and contribute to useful and reliable computing solutions through postgraduate study.</p>
           </div>
           <div class="quick-facts">
             <div class="fact"><span class="fact-icon">⌘</span><div><strong>Area of Interest</strong><span>Artificial Intelligence & Deep Learning</span></div></div>
@@ -1079,7 +1118,8 @@
           </article>
           <article class="panel project-card">
             <div class="project-top"><div class="project-symbol">✚</div><span class="pill">Web Development Project · 2025</span></div>
-            <h3>MediBook Smart Healthcare Appointment System</h3>
+            <h3>MediBook</h3>
+            <p class="project-subtitle">Smart Healthcare Appointment System</p>
             <p>A healthcare appointment management website designed to help users explore doctors, create an account, and manage their appointments through a clear and user-friendly interface.</p>
             <ul class="details">
               <li>Implemented user signup, login, and logout functionality.</li>
@@ -1097,7 +1137,8 @@
           </article>
           <article class="panel project-card">
             <div class="project-top"><div class="project-symbol">🌱</div><span class="pill">AI Project · 2025</span></div>
-            <h3>AgriVision AI — Smart Plant Disease Detection</h3>
+            <h3>AgriVision AI</h3>
+            <p class="project-subtitle">Plant Leaf Disease Detection</p>
             <p>An AI-powered web application that analyzes uploaded plant leaf images and predicts the most likely plant health or disease category using a trained EfficientNet model.</p>
             <ul class="details">
               <li>Classifies images into 38 plant health and disease categories.</li>
@@ -1114,7 +1155,8 @@
           </article>
           <article class="panel project-card">
             <div class="project-top"><div class="project-symbol">▤</div><span class="pill">Academic Project · 2024</span></div>
-            <h3>UniTrack University Academic Management System</h3>
+            <h3>UniTrack</h3>
+            <p class="project-subtitle">University Academic Management System</p>
             <p>A university management web application designed to organize student and course records through a centralized interface.</p>
             <ul class="details">
               <li>Developed student and course management features with add, edit, and delete operations.</li>
@@ -1131,7 +1173,8 @@
           </article>
           <article class="panel project-card">
             <div class="project-top"><div class="project-symbol">🔥</div><span class="pill">Software Development · 2023</span></div>
-            <h3>FIREGUARD — Fire Safety Monitoring System</h3>
+            <h3>FireGuard</h3>
+            <p class="project-subtitle">Fire Safety Monitoring System</p>
             <p>An Android application designed to demonstrate fire safety monitoring through room status indicators, safety checks, alerts, and monitoring history in a clear dashboard interface.</p>
             <ul class="details">
               <li>Developed using Java, Android Studio, and XML layouts.</li>
@@ -1213,19 +1256,58 @@
       <div class="container reveal">
         <div class="section-heading">
           <div><div class="section-kicker">Community involvement</div><h2>Volunteering</h2></div>
-          <p class="section-note">Peer support and technical contributions to academic activities.</p>
+          <p class="section-note">Peer mentoring, event coordination, and technology awareness.</p>
         </div>
-        <div class="activity-grid">
-          <article class="panel activity-card">
-            <div class="activity-icon">⌘</div><div class="date">October 2024 – February 2025</div>
-            <h3>Programming & Debugging Peer Supporter</h3><div class="institution">Department of Computer Science · GSCWU</div>
-            <p>Voluntarily supported junior students and peers during computer lab sessions and free periods. Helped troubleshoot basic Python syntax errors, debug loop logic, and explain object-oriented programming concepts to strengthen their understanding of programming fundamentals.</p>
-          </article>
-          <article class="panel activity-card">
-            <div class="activity-icon">⚙</div><div class="date">January 2026 – February 2026</div>
-            <h3>Technical Operations Team Volunteer</h3><div class="institution">2nd International Conference on Emerging Trends in Business, Economics and IT · GSCWU</div>
-            <p>Supported technical operations during the university conference by coordinating with faculty members on presentation slides, checking projection equipment, and helping troubleshoot software and display connections for research presentations.</p>
-          </article>
+        <div class="activity-grid volunteer-grid">
+
+          <details class="panel activity-card volunteer-card">
+            <summary class="volunteer-summary">
+              <span class="activity-icon volunteer-symbol">⌘</span>
+              <span class="volunteer-heading"><span class="volunteer-code">PPS</span><span class="volunteer-title">Programming & Debugging Support</span><span class="volunteer-role">Peer Mentor</span><span class="institution">Department of Computer Science · GSCWU</span></span>
+              <span class="expand-label">Click to expand <span class="expand-arrow">⌄</span></span>
+            </summary>
+            <div class="volunteer-content">
+              <div class="date">October 2024 – February 2025</div>
+              <p>Provided peer mentoring to junior Computer Science students during laboratory sessions and free intervals, helping them strengthen their understanding of Python syntax, loop logic, debugging practices, and introductory Object-Oriented Programming (OOP) concepts.</p>
+              <h4>Key Contributions</h4>
+              <ul class="details"><li>Clarified core programming concepts and guided students through code-troubleshooting tasks.</li><li>Encouraged collaborative learning, logical thinking, and independent problem-solving.</li></ul>
+              <h4>Skills Developed</h4>
+              <div class="tags"><span>Python</span><span>Debugging</span><span>Peer Mentoring</span><span>Communication</span></div>
+            </div>
+          </details>
+
+          <details class="panel activity-card volunteer-card">
+            <summary class="volunteer-summary">
+              <span class="activity-icon volunteer-symbol">⚙</span>
+              <span class="volunteer-heading"><span class="volunteer-code">EOC</span><span class="volunteer-title">Events & Operations Coordination</span><span class="volunteer-role">Management Lead</span><span class="institution">Department of Computer Science · GSCWU</span></span>
+              <span class="expand-label">Click to expand <span class="expand-arrow">⌄</span></span>
+            </summary>
+            <div class="volunteer-content">
+              <div class="date">2022 – 2026</div>
+              <p>Planned and coordinated departmental seminars, conferences, and farewell ceremonies, supporting event logistics and student coordination. Assisted with technical setup by checking projection systems and troubleshooting display and connectivity issues to help events run smoothly.</p>
+              <h4>Key Contributions</h4>
+              <ul class="details"><li>Supported event planning, on-site coordination, and student participation.</li><li>Checked projection equipment and addressed display or connectivity issues during event activities.</li></ul>
+              <h4>Skills Developed</h4>
+              <div class="tags"><span>Event Coordination</span><span>Teamwork</span><span>Logistics</span><span>Troubleshooting</span></div>
+            </div>
+          </details>
+
+          <details class="panel activity-card volunteer-card">
+            <summary class="volunteer-summary">
+              <span class="activity-icon volunteer-symbol">✦</span>
+              <span class="volunteer-heading"><span class="volunteer-code">AHT</span><span class="volunteer-title">AI, Computer Vision & Digital Health</span><span class="volunteer-role">Awareness Team Lead</span><span class="institution">Government Sadiq College Women University · Bahawalpur</span></span>
+              <span class="expand-label">Click to expand <span class="expand-arrow">⌄</span></span>
+            </summary>
+            <div class="volunteer-content">
+              <div class="date">2023 – 2025</div>
+              <p>Organized and supported student awareness sessions covering Artificial Intelligence (AI), Computer Vision, and digital health. Presented practical examples of AI applications and emerging technologies while promoting informed and responsible use of digital healthcare solutions.</p>
+              <h4>Key Contributions</h4>
+              <ul class="details"><li>Led AI and Computer Vision awareness activities for students in the Department of Computer Science.</li><li>Supported digital health awareness initiatives and promoted responsible use of digital healthcare technologies.</li></ul>
+              <h4>Skills Developed</h4>
+              <div class="tags"><span>AI Awareness</span><span>Computer Vision</span><span>Digital Health</span><span>Communication</span></div>
+            </div>
+          </details>
+
         </div>
       </div>
     </section>
@@ -1253,31 +1335,8 @@
     </section>
 
     <!-- LANGUAGES -->
-    <section class="section" id="languages">
-      <div class="container reveal">
-        <div class="section-heading"><div><div class="section-kicker">Communication</div><h2>Languages</h2></div></div>
-        <div class="language-list">
-          <div class="language-item"><h3>Urdu</h3><p>Mother tongue</p></div>
-          <div class="language-item"><h3>Punjabi</h3><p>Mother tongue</p></div>
-          <div class="language-item"><h3>English</h3><p>B2</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERESTS -->
-    <section class="section" id="interests">
-      <div class="container reveal">
-        <div class="section-heading"><div><div class="section-kicker">Beyond the classroom</div><h2>Interests</h2></div></div>
-        <div class="panel interests">
-          <span class="interest">Artificial Intelligence</span><span class="interest">Machine Learning</span>
-          <span class="interest">Medical AI</span><span class="interest">Computer Vision</span>
-          <span class="interest">Technology for Social Good</span><span class="interest">Continuous Learning</span>
-          <span class="interest">Research & Innovation</span><span class="interest">Environmental Sustainability</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
+<!-- INTERESTS -->
+<!-- CONTACT -->
     <section class="section" id="contact">
       <div class="container reveal">
         <div class="section-heading"><div><div class="section-kicker">Let's connect</div><h2>Contact</h2></div></div>
