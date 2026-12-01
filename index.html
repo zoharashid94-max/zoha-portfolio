@@ -260,6 +260,25 @@
       transition: color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
     }
     .social-links a:hover { color: var(--blue); border-color: var(--blue); transform: translateY(-3px); }
+    /* Icon-only social links */
+    .social-links a.social-icon-link {
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(167,139,250,.10), rgba(101,213,255,.055));
+      border-color: rgba(176,164,255,.22);
+    }
+    .social-icon-link svg { width: 22px; height: 22px; display: block; flex: 0 0 auto; }
+    .social-icon-link .linkedin-mark, .social-icon-link .github-mark { fill: currentColor; }
+    .social-icon-link .gmail-mark { width: 24px; height: 20px; }
+    .contact-links .social-icon-link { width: 50px; height: 50px; border-radius: 15px; }
+    .contact-links .social-icon-link svg { width: 24px; height: 24px; }
+    .contact-links .social-icon-link .gmail-mark { width: 26px; height: 22px; }
+
 
     .hero-visual {
       display: flex;
@@ -465,6 +484,23 @@
     /* PROJECTS */
     .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .project-card { display: flex; flex-direction: column; min-height: 100%; }
+    /* Ensure pagination hides cards despite the project-card display:flex rule. */
+    .project-card[hidden] { display: none !important; }
+    .project-pagination {
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      margin-top: 28px; padding: 12px 16px;
+    }
+    .project-page-btn {
+      display: inline-grid; place-items: center; width: 44px; height: 44px;
+      border: 1px solid rgba(176,164,255,.28); border-radius: 50%;
+      color: var(--text); background: linear-gradient(135deg, rgba(167,139,250,.15), rgba(101,213,255,.08));
+      font-size: 24px; line-height: 1; cursor: pointer;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease;
+    }
+    .project-page-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--blue); box-shadow: 0 8px 24px rgba(101,213,255,.1); }
+    .project-page-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .project-page-status { color: var(--muted); font-size: 12px; min-width: 90px; text-align: center; }
+    .project-page-status strong { color: var(--blue); }
     .project-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 19px; }
     .project-symbol {
       width: 47px; height: 47px; display: grid; place-items: center; border-radius: 14px;
@@ -717,6 +753,7 @@
       .section { padding: 58px 0; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
       .about-grid, .project-grid, .skills-layout, .certificate-grid, .activity-grid { grid-template-columns: 1fr; }
+      .project-pagination { margin-top: 20px; gap: 14px; }
       .quick-facts { grid-template-rows: auto; gap: 9px; }
       .fact { min-height: 0; }
       .volunteer-grid { grid-template-columns: 1fr; }
@@ -931,6 +968,79 @@
       .volunteer-summary, .volunteer-card[open] .volunteer-summary { min-height: 0; }
     }
 
+
+
+    /* MOVING SKILLS — horizontal pill rows inspired by the reference portfolio */
+    .skills-marquee {
+      display: grid;
+      gap: 22px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      padding: 5px 0 12px;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    }
+    .skills-marquee-row { width: 100%; overflow: hidden; }
+    .skills-track {
+      display: flex;
+      width: max-content;
+      animation: skillsScroll 48s linear infinite;
+      will-change: transform;
+    }
+    .skills-track-reverse { animation-name: skillsScrollReverse; animation-duration: 54s; }
+    .skills-marquee:hover .skills-track { animation-play-state: paused; }
+    .skills-set {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      gap: 16px;
+      padding-right: 16px;
+    }
+    .moving-skill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 66px;
+      padding: 15px 24px;
+      white-space: nowrap;
+      border: 1px solid rgba(176, 164, 255, .17);
+      border-radius: 999px;
+      color: #d8d9e9;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -.2px;
+      transition: color .25s ease, border-color .25s ease, background .25s ease, transform .25s ease;
+    }
+    .moving-skill:hover {
+      color: #fff;
+      border-color: rgba(131, 223, 255, .55);
+      background: linear-gradient(120deg, rgba(167,139,250,.12), rgba(101,213,255,.08));
+      transform: translateY(-2px);
+    }
+    @keyframes skillsScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes skillsScrollReverse {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    @media (max-width: 720px) {
+      .skills-marquee { gap: 14px; }
+      .skills-set { gap: 10px; padding-right: 10px; }
+      .moving-skill { min-height: 52px; padding: 12px 17px; font-size: 12px; }
+      .skills-track { animation-duration: 38s; }
+      .skills-track-reverse { animation-duration: 44s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skills-track, .skills-track-reverse { animation: none !important; }
+      .skills-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      .skills-track { width: max-content; }
+    }
 </style>
 </head>
 
@@ -969,9 +1079,15 @@
           <a class="btn btn-secondary" href="#education">My Background ↓</a>
         </div>
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/zoharashid94-max" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="mailto:zoharashid94@gmail.com">Email ↗</a>
+          <a class="social-icon-link" href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="linkedin-mark" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.34H4.98V9.06h2.95v9.28ZM6.45 7.79a1.71 1.71 0 1 1 .02-3.42 1.71 1.71 0 0 1-.02 3.42Zm12.1 10.55H15.6v-4.51c0-1.08-.02-2.47-1.51-2.47-1.51 0-1.74 1.18-1.74 2.39v4.59H9.4V9.06h2.83v1.27h.04c.39-.73 1.36-1.5 2.8-1.5 2.99 0 3.54 1.97 3.54 4.53v4.98Z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://github.com/zoharashid94-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="github-mark" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.3 3.83 1.67.1-.72.4-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          </a>
+          <a class="social-icon-link" href="mailto:zoharashid94@gmail.com" aria-label="Send me an email" title="Email">
+            <svg class="gmail-mark" viewBox="0 0 24 18" fill="none" aria-hidden="true"><path d="M2 16V2.5C2 1.6 3.05 1.1 3.75 1.7L12 8.2l8.25-6.5C20.95 1.1 22 1.6 22 2.5V16" stroke="#EA4335" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 3v13" stroke="#4285F4" stroke-width="3" stroke-linecap="round"/><path d="M22 3v13" stroke="#34A853" stroke-width="3" stroke-linecap="round"/><path d="M2 3l10 7.8L22 3" stroke="#FBBC04" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
       <div class="hero-visual" aria-label="Initials illustration">
@@ -1199,24 +1315,91 @@
       <div class="container reveal">
         <div class="section-heading">
           <div><div class="section-kicker">Technical toolkit</div><h2>Skills & Technologies</h2></div>
-          <p class="section-note">Core skills developed through my academic projects, research, and technical practice.</p>
         </div>
 
-        <div class="skills-layout">
-          <div class="skill-item" data-icon="🐍"><span class="skill-name">Python</span><span class="skill-percent">85%</span><div class="skill-progress"><span style="width:85%"></span></div></div>
-          <div class="skill-item" data-icon="⚙️"><span class="skill-name">C/C++</span><span class="skill-percent">70%</span><div class="skill-progress"><span style="width:70%"></span></div></div>
-          <div class="skill-item" data-icon="☕"><span class="skill-name">Java</span><span class="skill-percent">75%</span><div class="skill-progress"><span style="width:75%"></span></div></div>
-          <div class="skill-item" data-icon="🌐"><span class="skill-name">HTML/CSS</span><span class="skill-percent">80%</span><div class="skill-progress"><span style="width:80%"></span></div></div>
-          <div class="skill-item" data-icon="🤖"><span class="skill-name">Machine Learning</span><span class="skill-percent">72%</span><div class="skill-progress"><span style="width:72%"></span></div></div>
-          <div class="skill-item" data-icon="🧠"><span class="skill-name">Deep Learning</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
-          <div class="skill-item" data-icon="👁️"><span class="skill-name">Computer Vision</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
-          <div class="skill-item" data-icon="🩻"><span class="skill-name">Medical Image Analysis</span><span class="skill-percent">80%</span><div class="skill-progress"><span style="width:80%"></span></div></div>
-          <div class="skill-item" data-icon="🔎"><span class="skill-name">Vision Transformers</span><span class="skill-percent">75%</span><div class="skill-progress"><span style="width:75%"></span></div></div>
-          <div class="skill-item" data-icon="🧪"><span class="skill-name">CNN Architectures</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
-          <div class="skill-item" data-icon="📓"><span class="skill-name">Jupyter Notebook</span><span class="skill-percent">82%</span><div class="skill-progress"><span style="width:82%"></span></div></div>
-          <div class="skill-item" data-icon="🌐"><span class="skill-name">Flask</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
-          <div class="skill-item" data-icon="🔀"><span class="skill-name">Git</span><span class="skill-percent">70%</span><div class="skill-progress"><span style="width:70%"></span></div></div>
-          <div class="skill-item" data-icon="🐙"><span class="skill-name">GitHub</span><span class="skill-percent">78%</span><div class="skill-progress"><span style="width:78%"></span></div></div>
+        <div class="skills-marquee" aria-label="Technical skills and technologies">
+          <div class="skills-marquee-row">
+            <div class="skills-track">
+              <div class="skills-set">
+                <span class="moving-skill">🐍 Python</span>
+                <span class="moving-skill">⚙️ C / C++</span>
+                <span class="moving-skill">☕ Java</span>
+                <span class="moving-skill">🌐 HTML</span>
+                <span class="moving-skill">🎨 CSS</span>
+                <span class="moving-skill">🗄️ SQL</span>
+                <span class="moving-skill">🧩 SQLite</span>
+                <span class="moving-skill">🔀 Git</span>
+                <span class="moving-skill">🐙 GitHub</span>
+              </div>
+              <div class="skills-set" aria-hidden="true">
+                <span class="moving-skill">🐍 Python</span>
+                <span class="moving-skill">⚙️ C / C++</span>
+                <span class="moving-skill">☕ Java</span>
+                <span class="moving-skill">🌐 HTML</span>
+                <span class="moving-skill">🎨 CSS</span>
+                <span class="moving-skill">🗄️ SQL</span>
+                <span class="moving-skill">🧩 SQLite</span>
+                <span class="moving-skill">🔀 Git</span>
+                <span class="moving-skill">🐙 GitHub</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-marquee-row">
+            <div class="skills-track skills-track-reverse">
+              <div class="skills-set">
+                <span class="moving-skill">🤖 Artificial Intelligence</span>
+                <span class="moving-skill">🧠 Machine Learning</span>
+                <span class="moving-skill">🧬 Deep Learning</span>
+                <span class="moving-skill">👁️ Computer Vision</span>
+                <span class="moving-skill">🩻 Medical Image Analysis</span>
+                <span class="moving-skill">🔎 Vision Transformer (ViT)</span>
+                <span class="moving-skill">🪟 Swin Transformer</span>
+                <span class="moving-skill">🧪 CNN Architectures</span>
+                <span class="moving-skill">📊 Image Classification</span>
+              </div>
+              <div class="skills-set" aria-hidden="true">
+                <span class="moving-skill">🤖 Artificial Intelligence</span>
+                <span class="moving-skill">🧠 Machine Learning</span>
+                <span class="moving-skill">🧬 Deep Learning</span>
+                <span class="moving-skill">👁️ Computer Vision</span>
+                <span class="moving-skill">🩻 Medical Image Analysis</span>
+                <span class="moving-skill">🔎 Vision Transformer (ViT)</span>
+                <span class="moving-skill">🪟 Swin Transformer</span>
+                <span class="moving-skill">🧪 CNN Architectures</span>
+                <span class="moving-skill">📊 Image Classification</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-marquee-row">
+            <div class="skills-track">
+              <div class="skills-set">
+                <span class="moving-skill">🌶️ Flask</span>
+                <span class="moving-skill">🔌 REST APIs</span>
+                <span class="moving-skill">🧱 Jinja2</span>
+                <span class="moving-skill">📓 Jupyter Notebook</span>
+                <span class="moving-skill">🖼️ OpenCV</span>
+                <span class="moving-skill">📈 Scikit-learn</span>
+                <span class="moving-skill">🌿 EfficientNet</span>
+                <span class="moving-skill">📱 Android Development</span>
+                <span class="moving-skill">🛠️ Java / XML</span>
+                <span class="moving-skill">💬 NLP & TF-IDF</span>
+              </div>
+              <div class="skills-set" aria-hidden="true">
+                <span class="moving-skill">🌶️ Flask</span>
+                <span class="moving-skill">🔌 REST APIs</span>
+                <span class="moving-skill">🧱 Jinja2</span>
+                <span class="moving-skill">📓 Jupyter Notebook</span>
+                <span class="moving-skill">🖼️ OpenCV</span>
+                <span class="moving-skill">📈 Scikit-learn</span>
+                <span class="moving-skill">🌿 EfficientNet</span>
+                <span class="moving-skill">📱 Android Development</span>
+                <span class="moving-skill">🛠️ Java / XML</span>
+                <span class="moving-skill">💬 NLP & TF-IDF</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1345,9 +1528,15 @@
           <h2>Designed with curiosity and a passion for <span class="gradient-text">technology.</span></h2>
           <p>Exploring ideas, learning through experience, and building toward a future in computer science and artificial intelligence.</p>
           <div class="social-links contact-links">
-            <a href="mailto:zoharashid94@gmail.com" aria-label="Send me an email" title="Send me an email">✉ Email ↗</a>
-            <a href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/zoharashid94-max" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="social-icon-link" href="mailto:zoharashid94@gmail.com" aria-label="Send me an email" title="Email">
+              <svg class="gmail-mark" viewBox="0 0 24 18" fill="none" aria-hidden="true"><path d="M2 16V2.5C2 1.6 3.05 1.1 3.75 1.7L12 8.2l8.25-6.5C20.95 1.1 22 1.6 22 2.5V16" stroke="#EA4335" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 3v13" stroke="#4285F4" stroke-width="3" stroke-linecap="round"/><path d="M22 3v13" stroke="#34A853" stroke-width="3" stroke-linecap="round"/><path d="M2 3l10 7.8L22 3" stroke="#FBBC04" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="social-icon-link" href="https://www.linkedin.com/in/zoharashid9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="linkedin-mark" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.34H4.98V9.06h2.95v9.28ZM6.45 7.79a1.71 1.71 0 1 1 .02-3.42 1.71 1.71 0 0 1-.02 3.42Zm12.1 10.55H15.6v-4.51c0-1.08-.02-2.47-1.51-2.47-1.51 0-1.74 1.18-1.74 2.39v4.59H9.4V9.06h2.83v1.27h.04c.39-.73 1.36-1.5 2.8-1.5 2.99 0 3.54 1.97 3.54 4.53v4.98Z"/></svg>
+            </a>
+            <a class="social-icon-link" href="https://github.com/zoharashid94-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="github-mark" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.3 3.83 1.67.1-.72.4-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -1387,6 +1576,42 @@
       revealElements.forEach(element => observer.observe(element));
     } else {
       revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // Show two projects at a time with compact, accessible arrow navigation.
+    const projectGrid = document.querySelector("#projects .project-grid");
+    if (projectGrid) {
+      const projectCards = Array.from(projectGrid.querySelectorAll(".project-card"));
+      const projectsPerPage = 2;
+      const totalProjectPages = Math.ceil(projectCards.length / projectsPerPage);
+      let currentProjectPage = 0;
+      const pagination = document.createElement("div");
+      pagination.className = "project-pagination";
+      pagination.setAttribute("aria-label", "Project pages");
+      pagination.innerHTML = `
+        <button class="project-page-btn project-prev" type="button" aria-label="Previous projects">‹</button>
+        <span class="project-page-status" aria-live="polite"></span>
+        <button class="project-page-btn project-next" type="button" aria-label="Next projects">›</button>
+      `;
+      projectGrid.insertAdjacentElement("afterend", pagination);
+      const previousButton = pagination.querySelector(".project-prev");
+      const nextButton = pagination.querySelector(".project-next");
+      const pageStatus = pagination.querySelector(".project-page-status");
+
+      function showProjectPage(page) {
+        currentProjectPage = Math.max(0, Math.min(page, totalProjectPages - 1));
+        projectCards.forEach((card, index) => {
+          const isVisible = index >= currentProjectPage * projectsPerPage && index < (currentProjectPage + 1) * projectsPerPage;
+          card.hidden = !isVisible;
+        });
+        previousButton.disabled = currentProjectPage === 0;
+        nextButton.disabled = currentProjectPage === totalProjectPages - 1;
+        pageStatus.innerHTML = `<strong>${currentProjectPage + 1}</strong> / ${totalProjectPages}`;
+      }
+
+      previousButton.addEventListener("click", () => showProjectPage(currentProjectPage - 1));
+      nextButton.addEventListener("click", () => showProjectPage(currentProjectPage + 1));
+      showProjectPage(0);
     }
   </script>
 </body>
