@@ -482,8 +482,8 @@
     }
 
     /* PROJECTS */
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .project-card { display: flex; flex-direction: column; min-height: 100%; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .project-card { display: flex; flex-direction: column; min-height: 0; height: fit-content; }
     /* Ensure pagination hides cards despite the project-card display:flex rule. */
     .project-card[hidden] { display: none !important; }
     .project-pagination {
@@ -1122,7 +1122,7 @@
         <div class="stats-grid">
           <div class="stat"><strong>3.55/4.00</strong><span>BSCS CGPA</span></div>
           <div class="stat"><strong>99.61%</strong><span>ViT validation accuracy</span></div>
-          <div class="stat"><strong>7</strong><span>Featured academic projects</span></div>
+          <div class="stat"><strong>8</strong><span>Featured academic projects</span></div>
         </div>
       </div>
     </section>
@@ -1215,6 +1215,19 @@
         <p>Classifies high-grade and low-grade brain tumors from MRI images by comparing deep learning models, with Vision Transformer reaching 99.61% validation accuracy.</p>
         <div class="tags"><span>Python</span><span>Deep Learning</span><span>ViT</span><span>Computer Vision</span><span>MRI Analysis</span><span>Jupyter Notebook</span></div>
         <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/brain-tumor-identification-deep-learning" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+      </article>
+
+      <article class="panel project-card">
+        <div class="project-top"><div class="project-symbol">⌖</div><span class="pill">Web Development Project · 2026</span></div>
+        <h3>CivicFix</h3>
+        <p class="project-subtitle">Location-Based Public Issue Reporting Platform</p>
+        <p>A web platform for reporting public issues, including water leakage, and tracking submitted reports to support community issue management.</p>
+        <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Issue Reporting</span></div>
+        <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/CivicFix" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+        <video class="project-demo-video" controls playsinline preload="metadata" aria-label="CivicFix public issue reporting platform demo video">
+          <source src="https://raw.githubusercontent.com/zoharashid94-max/CivicFix/main/CivicFix%20Demo%20Video.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
       </article>
 
       <article class="panel project-card">
