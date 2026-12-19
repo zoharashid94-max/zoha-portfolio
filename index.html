@@ -516,6 +516,61 @@
     .project-card .btn { align-self: flex-start; margin-top: auto; }
     .project-demo-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #050711; border: 1px solid var(--border); border-radius: 12px; margin: 0 0 20px; }
 
+    /* Brain Tumor project visual — intentionally scoped to this card only. */
+    .brain-visual {
+      position: relative; overflow: hidden; isolation: isolate;
+      width: 100%; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between;
+      margin: 2px 0 20px; padding: 14px; border-radius: 14px;
+      color: #263653; background: linear-gradient(135deg, #f7fbff 0%, #eef8ff 48%, #effcf8 100%);
+      border: 1px solid rgba(93, 174, 202, .55);
+      box-shadow: 0 12px 30px rgba(58, 157, 185, .10);
+    }
+    .brain-visual::before, .brain-visual::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+    }
+    .brain-visual::before { width: 220px; height: 220px; right: -90px; top: -115px; border: 1px solid rgba(71, 180, 189, .24); box-shadow: 0 0 0 14px rgba(71,180,189,.05), 0 0 0 29px rgba(71,180,189,.035); }
+    .brain-visual::after { width: 170px; height: 170px; left: -95px; bottom: -112px; background: rgba(143, 192, 255, .15); }
+    .brain-visual-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; }
+    .brain-visual-kicker { color:#258b91; font-size:10px; font-weight:800; letter-spacing:1.25px; text-transform:uppercase; }
+    .brain-visual-chip { display:inline-flex; align-items:center; gap:6px; border:1px solid #c7e8e8; background:rgba(255,255,255,.76); color:#397f88; border-radius:30px; padding:5px 9px; font-size:9px; font-weight:700; white-space:nowrap; }
+    .brain-visual-chip i { width:6px; height:6px; display:inline-block; border-radius:50%; background:#45bfb0; animation: brainPulse 3.2s ease-in-out infinite; }
+    .brain-visual-main { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr); gap:12px; align-items:center; flex:1; min-height:0; }
+    .brain-scan-panel { position:relative; min-height:0; height:100%; max-height:128px; display:grid; place-items:center; border:1px solid #d6e7f2; border-radius:14px; background:linear-gradient(145deg,#e7f1fa,#f8fcff); overflow:hidden; }
+    .brain-scan-panel::before { content:""; position:absolute; inset:12px; border:1px solid rgba(109,160,192,.2); border-radius:10px; }
+    .brain-scan-svg { width:min(100%,145px); max-height:112px; height:auto; filter:drop-shadow(0 5px 10px rgba(61,115,160,.12)); animation: brainFloat 6.5s ease-in-out infinite; }
+    .brain-scan-ring { transform-origin:90px 78px; animation: brainRotate 24s linear infinite; }
+    .brain-scan-dot { animation: brainPulse 4s ease-in-out infinite; transform-origin:center; }
+    .brain-scan-label { position:absolute; bottom:5px; left:0; right:0; text-align:center; color:#68849c; font-size:8px; letter-spacing:.4px; }
+    .brain-visual-info h4 { color:#243752; font-family:"Space Grotesk",sans-serif; font-size:15px; line-height:1.25; margin:0 0 5px; }
+    .brain-visual-info p { color:#657891; font-size:10px; line-height:1.45; margin:0 0 7px; }
+    .brain-accuracy { display:flex; align-items:flex-end; gap:8px; padding:7px 10px; border:1px solid #c7e7e7; border-radius:12px; background:rgba(255,255,255,.76); }
+    .brain-accuracy strong { color:#168f8d; font-family:"Space Grotesk",sans-serif; font-size:25px; line-height:1; letter-spacing:-1px; }
+    .brain-accuracy span { color:#68849a; font-size:9px; line-height:1.35; padding-bottom:2px; }
+    .brain-visual-stats { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:7px; margin-top:7px; }
+    .brain-stat { padding:6px 9px; border:1px solid #d8e8f2; border-radius:11px; background:rgba(255,255,255,.68); min-width:0; }
+    .brain-stat strong { display:block; color:#2e536f; font-family:"Space Grotesk",sans-serif; font-size:14px; line-height:1.25; }
+    .brain-stat span { display:block; color:#71879a; font-size:8px; line-height:1.3; }
+    .brain-models { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+    .brain-models span { padding:4px 6px; color:#426b82; font-size:8px; line-height:1.15; border-radius:7px; border:1px solid #d2e6ef; background:rgba(255,255,255,.66); }
+    .brain-visual-foot { display:flex; align-items:center; justify-content:flex-start; gap:10px; margin-top:7px; padding-top:7px; border-top:1px solid #d8e9ef; color:#668095; font-size:8px; }
+    .brain-visual-foot strong { color:#328b91; font-weight:700; }
+    @keyframes brainFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    @keyframes brainRotate { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes brainPulse { 0%,100%{opacity:.65; transform:scale(.92)} 50%{opacity:1; transform:scale(1.08)} }
+    @media (max-width: 520px) {
+      .brain-visual { aspect-ratio: auto; padding:14px; }
+      .brain-visual-main { grid-template-columns:1fr; gap:12px; flex:none; }
+      .brain-scan-panel { min-height:145px; height:auto; }
+      .brain-scan-svg { width:150px; max-height:none; }
+      .brain-visual-info h4 { font-size:16px; }
+      .brain-stat { padding:8px; }
+      .brain-stat strong { font-size:14px; }
+      .brain-visual-stats { gap:6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brain-visual *, .brain-visual *::before, .brain-visual *::after { animation: none !important; transition: none !important; }
+    }
+
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
     .tags span {
       font-size: 10px; color: #d5d9ed; background: rgba(255, 255, 255, .04);
@@ -1213,8 +1268,47 @@
         <div class="project-top"><div class="project-symbol">⌬</div><span class="pill">Final Year Project · 2025–2026</span></div>
         <h3>Brain Tumor Identification Based on MRI Images Using Deep Learning</h3>
         <p>Classifies high-grade and low-grade brain tumors from MRI images by comparing deep learning models, with Vision Transformer reaching 99.61% validation accuracy.</p>
+        
         <div class="tags"><span>Python</span><span>Deep Learning</span><span>ViT</span><span>Computer Vision</span><span>MRI Analysis</span><span>Jupyter Notebook</span></div>
         <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/brain-tumor-identification-deep-learning" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+        <div class="brain-visual" role="img" aria-label="Animated project infographic showing the documented dataset size, six explored deep learning models, and 99.61 percent Vision Transformer validation accuracy. The brain illustration is decorative, not an MRI scan.">
+          <div class="brain-visual-head">
+            <div class="brain-visual-kicker">Final Year Project · Deep Learning</div>
+            <span class="brain-visual-chip"><i></i> Project overview</span>
+          </div>
+          <div class="brain-visual-main">
+            <div class="brain-scan-panel" aria-hidden="true">
+              <svg class="brain-scan-svg" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="brainFill" x1="42" y1="24" x2="139" y2="128" gradientUnits="userSpaceOnUse"><stop stop-color="#D9E8F6"/><stop offset="1" stop-color="#A9C8E3"/></linearGradient>
+                  <linearGradient id="brainLine" x1="40" y1="28" x2="139" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#5C9CB8"/><stop offset="1" stop-color="#438B9A"/></linearGradient>
+                </defs>
+                <g class="brain-scan-ring" stroke="#87BACB" stroke-opacity=".45" stroke-width="1"><circle cx="90" cy="76" r="57" stroke-dasharray="3 6"/><circle cx="90" cy="76" r="48" stroke-dasharray="1 5"/></g>
+                <path d="M90 31C78 18 60 24 55 37C40 39 34 54 40 66C29 79 37 96 49 101C51 116 66 125 78 117C84 126 96 126 102 117C116 125 131 116 132 101C145 95 150 79 140 67C147 52 137 38 124 37C118 24 101 19 90 31Z" fill="url(#brainFill)" stroke="url(#brainLine)" stroke-width="2.2"/>
+                <path d="M89 31C84 44 88 54 90 64C93 76 86 88 90 100C92 108 90 114 90 120" stroke="#548DAA" stroke-width="2" stroke-linecap="round"/>
+                <path d="M53 44C66 39 75 48 72 58C69 65 57 62 55 72C52 82 65 87 73 80M42 66C51 64 56 70 53 78M51 98C62 95 69 102 67 111M70 33C76 38 77 44 75 48M121 43C108 38 101 47 105 57C109 66 122 61 125 72C128 82 115 87 107 80M138 67C129 65 124 71 127 79M129 98C118 95 111 102 113 111M109 33C103 38 102 44 105 48" stroke="#679CB4" stroke-width="2" stroke-linecap="round"/>
+                <circle class="brain-scan-dot" cx="111" cy="67" r="5.5" fill="#55BDB5" fill-opacity=".9" stroke="#F8FFFF" stroke-width="2"/>
+                <circle cx="111" cy="67" r="11" stroke="#55BDB5" stroke-opacity=".55" stroke-dasharray="2 3"/>
+                <path d="M116 62L139 47" stroke="#4B9FAD" stroke-width="1.2" stroke-linecap="round"/><circle cx="140" cy="46" r="2" fill="#4B9FAD"/>
+              </svg>
+              <div class="brain-scan-label">MRI CLASSIFICATION · CONCEPT VISUAL</div>
+            </div>
+            <div class="brain-visual-info">
+              <h4>Brain Tumor Identification</h4>
+              <p>Deep learning approach for high-grade vs low-grade brain MRI image classification.</p>
+              <div class="brain-accuracy"><strong>99.61%</strong><span>ViT validation<br>accuracy</span></div>
+            </div>
+          </div>
+          <div class="brain-visual-stats">
+            <div class="brain-stat"><strong>6,674</strong><span>MRI images documented</span></div>
+            <div class="brain-stat"><strong>3,453</strong><span>High-grade</span></div>
+            <div class="brain-stat"><strong>3,221</strong><span>Low-grade</span></div>
+          </div>
+          <div class="brain-models" aria-label="Models explored">
+            <span>CNN</span><span>ResNet-50</span><span>InceptionV3</span><span>MobileNetV2</span><span>Swin Transformer</span><span>Vision Transformer (ViT)</span>
+          </div>
+          <div class="brain-visual-foot"><span><strong>Workflow</strong> · MRI image input · Resize 224 × 224 · Image normalization · Model training &amp; evaluation</span></div>
+        </div>
       </article>
 
       <article class="panel project-card">
