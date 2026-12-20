@@ -482,8 +482,8 @@
     }
 
     /* PROJECTS */
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
-    .project-card { display: flex; flex-direction: column; min-height: 0; height: fit-content; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .project-card { display: flex; flex-direction: column; min-height: 0; height: 100%; }
     /* Ensure pagination hides cards despite the project-card display:flex rule. */
     .project-card[hidden] { display: none !important; }
     .project-pagination {
@@ -514,6 +514,7 @@
     .project-card p { color: var(--muted); font-size: 12px; line-height: 1.9; margin-bottom: 15px; }
     .project-card .details { margin-bottom: 18px; }
     .project-card .btn { align-self: flex-start; margin-top: auto; }
+    .calculator-card .btn { margin-top: 0; }
     .project-demo-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #050711; border: 1px solid var(--border); border-radius: 12px; margin: 0 0 20px; }
 
     /* Brain Tumor project visual — intentionally scoped to this card only. */
@@ -1325,12 +1326,17 @@
       </article>
 
       <article class="panel project-card">
-        <div class="project-top"><div class="project-symbol">▦</div><span class="pill">Academic Project · 2025</span></div>
-        <h3>Android Calculator Application</h3>
-        <p>A Java-based Android calculator for everyday arithmetic, decimal values, and bracket-based expressions, with input validation and reset controls.</p>
-        <div class="tags"><span>Java</span><span>Android Studio</span><span>XML</span><span>UI Design</span></div>
-        <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/android-calculator-application" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
-      </article>
+        <div class="project-top"><div class="project-symbol">⌨</div><span class="pill">Academic Project · 2025</span></div>
+        <h3>CodeForge</h3>
+        <p class="project-subtitle">Online Coding and Code Execution Platform</p>
+        <p>An online coding platform that allows users to explore programming problems, write code in an editor, and run their code to check its output.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>JavaScript</span><span>Monaco Editor</span><span>REST API</span><span>Code Execution</span></div>
+        <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/CodeForge" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+        <video class="project-demo-video" controls playsinline preload="metadata" aria-label="CodeForge demo video">
+        <source src="https://raw.githubusercontent.com/zoharashid94-max/CodeForge/main/CodeForge%20Demo%20Video.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+        </video>
+        </article>
 
       <article class="panel project-card">
         <div class="project-top"><div class="project-symbol">✚</div><span class="pill">Web Development Project · 2025</span></div>
@@ -1346,18 +1352,17 @@
       </article>
 
       <!-- CodeForge -->
-      <article class="panel project-card">
-        <div class="project-top"><div class="project-symbol">⌨</div><span class="pill">Academic Project · 2025</span></div>
-        <h3>CodeForge</h3>
-        <p class="project-subtitle">Online Coding and Code Execution Platform</p>
-        <p>An online coding platform that allows users to explore programming problems, write code in an editor, and run their code to check its output.</p>
-        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>JavaScript</span><span>Monaco Editor</span><span>REST API</span><span>Code Execution</span></div>
-        <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/CodeForge" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
-        <video class="project-demo-video" controls playsinline preload="metadata" aria-label="CodeForge demo video">
-        <source src="https://raw.githubusercontent.com/zoharashid94-max/CodeForge/main/CodeForge%20Demo%20Video.mp4" type="video/mp4">
-        Your browser does not support HTML video.
+      <article class="panel project-card calculator-card">
+        <div class="project-top"><div class="project-symbol">▦</div><span class="pill">Academic Project · 2025</span></div>
+        <h3>Android Calculator Application</h3>
+        <p>A Java-based Android calculator for everyday arithmetic, decimal values, and bracket-based expressions. It includes input validation and reset controls, providing a simple way to enter calculations, review expressions, and clear input when needed.</p>
+        <div class="tags"><span>Java</span><span>Android Studio</span><span>XML</span><span>UI Design</span></div>
+        <a class="btn btn-secondary" href="https://github.com/zoharashid94-max/android-calculator-application" target="_blank" rel="noopener noreferrer">View Project Code ↗</a>
+        <video class="project-demo-video" controls playsinline preload="metadata" aria-label="Android Calculator Application demo video">
+          <source src="https://raw.githubusercontent.com/zoharashid94-max/android-calculator-application/main/Calculator%20Demo%20Video.mp4" type="video/mp4">
+          Your browser does not support HTML video.
         </video>
-        </article>
+      </article>
 
       <article class="panel project-card">
         <div class="project-top"><div class="project-symbol">🌱</div><span class="pill">AI Project · 2025</span></div>
